@@ -4,3 +4,5 @@ Shipping instructions and rates for events import & export (EN / 中文 / 한국
 
 Everything is in `index.html`. To change the fuel surcharge, last-updated date or PIN,
 edit the `EDIT HERE` block near the top of `index.html`.
+
+Live at https://tval-rates.github.io/rates-2027/
