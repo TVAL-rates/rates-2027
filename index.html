@@ -38,7 +38,7 @@ button,input,select{font:inherit;font-size:16px}
 window.CONFIG = {
   fuelSurcharge: 15,              // % fuel surcharge shown on top and used in all calculations
   airFuelSecurity: 0.95,          // EUR per kg CW: airfreight export Fuel & Security Surcharge (shown on top and in the Airfreight export table)
-  lastUpdated: "23/11/2026",      // shown under the title
+  lastUpdated: "08/12/2026",      // shown under the title
   pin: "2027",                    // access PIN for agents. Set to "" to switch the PIN screen off.
   baseUrl: "https://todayslogistics.nl" // used for document download links
 };
@@ -134,7 +134,10 @@ try { const p = new URLSearchParams(location.search).get("lang"); const s = loca
 <!-- Cover -->
 <style>
 .cover h1{font-size:clamp(28px,3.6vw,42px);margin-bottom:.3em}
-.cover .meta{font-weight:600;margin:0}
+.cover .meta{font-weight:600;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--mute)}
+.updb{display:inline-flex;align-items:center;gap:8px;background:var(--navyfill);color:#fff;border-radius:999px;padding:5px 14px 5px 12px;font-weight:600;white-space:nowrap}
+.updb::before{content:"";width:8px;height:8px;border-radius:50%;background:#5fd48a;box-shadow:0 0 0 3px rgba(95,212,138,.3)}
+.updb b{font-weight:500;opacity:.85}
 .cover .valid{max-width:70ch;margin:.6em 0 0}
 .fuel{margin-top:28px;border:2px solid var(--navy);border-radius:14px;padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;background:var(--panel)}
 .fuel h2{grid-column:1/-1;font-size:20px;letter-spacing:.02em;margin:0}
@@ -157,19 +160,16 @@ try { const p = new URLSearchParams(location.search).get("lang"); const s = loca
   <div class="wrap">
     <div class="en">
       <h1>Shipping Instructions and Rates for Events Import &amp; Export</h1>
-      <p class="meta">Last updated: <span class="upd"></span>, Montfoort, The Netherlands</p>
-      <p class="valid">This tariff is only valid for events held/hosted by the venue organizers where the official venue tariff is valid from standard venue official logistics suppliers.</p>
+      <p class="meta"><span class="updb"><b>Last updated</b> <span class="upd"></span></span> Montfoort, The Netherlands</p>
     </div>
     <div class="zh">
       <h1>展会进出口发货指示与费率</h1>
-      <p class="meta">最后更新：<span class="upd"></span>，荷兰 Montfoort</p>
-      <p class="valid">本费率仅适用于由场馆主办方举办/承办、且适用场馆官方指定物流服务商官方费率的展会。</p>
+      <p class="meta"><span class="updb"><b>最后更新</b> <span class="upd"></span></span> 荷兰 Montfoort</p>
       <p class="legal">中文版本仅供参考。如中英文版本有任何差异，以英文版本为准。</p>
     </div>
     <div class="ko">
       <h1>전시회 수출입 선적 지침 및 요율</h1>
-      <p class="meta">최종 업데이트: <span class="upd"></span>, 네덜란드 Montfoort</p>
-      <p class="valid">본 요율은 전시장 주최 측이 개최/주관하고, 전시장 공식 지정 물류업체의 공식 요율이 적용되는 전시회에만 유효합니다.</p>
+      <p class="meta"><span class="updb"><b>최종 업데이트</b> <span class="upd"></span></span> 네덜란드 Montfoort</p>
       <p class="legal">한국어 번역은 참고용입니다. 영문과 차이가 있을 경우 영문이 우선합니다.</p>
     </div>
 
@@ -349,18 +349,21 @@ tr.hl td.n{color:var(--red)}
       <li>Charges are based on the total CBM for the same event.</li>
       <li>** Fira Barcelona: till venue warehouse; charges of the official are as per outlay + 15% advanced fee and EUR 50 booking fee.</li>
       <li>1 CBM = 250 kg. Charges based on whichever is higher.</li>
+      <li>This tariff is only valid for events held/hosted by the venue organizers where the official venue tariff is valid from standard venue official logistics suppliers.</li>
     </ul>
     <ul class="note zh" style="padding-left:1.2em">
       <li>以上费率基于按我方时间表进行的合并送货。</li>
       <li>费用按同一展会的总立方数计算。</li>
       <li>** Fira Barcelona：仅送至展馆仓库；官方服务商费用按实际垫付 + 15% 垫付手续费及 EUR 50 预订费收取。</li>
       <li>1 立方米 = 250 公斤，按较高者计费。</li>
+      <li>本费率仅适用于由场馆主办方举办/承办、且适用场馆官方指定物流服务商官方费率的展会。</li>
     </ul>
     <ul class="note ko" style="padding-left:1.2em">
       <li>본 요율은 당사 일정에 따른 합동 배송 기준입니다.</li>
       <li>요금은 동일 전시회의 총 CBM을 기준으로 산정됩니다.</li>
       <li>** Fira Barcelona: 전시장 창고까지만 배송; 공식 업체 요금은 실비 + 15% 대납 수수료 및 EUR 50 예약 수수료가 부과됩니다.</li>
       <li>1 CBM = 250 kg. 둘 중 높은 쪽으로 청구됩니다.</li>
+      <li>본 요율은 전시장 주최 측이 개최/주관하고, 전시장 공식 지정 물류업체의 공식 요율이 적용되는 전시회에만 유효합니다.</li>
     </ul>
   </div>
 </section>
