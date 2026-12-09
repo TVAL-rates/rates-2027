@@ -38,7 +38,7 @@ button,input,select{font:inherit;font-size:16px}
 window.CONFIG = {
   fuelSurcharge: 15,              // % fuel surcharge shown on top and used in all calculations
   airFuelSecurity: 0.95,          // EUR per kg CW: airfreight export Fuel & Security Surcharge (shown on top and in the Airfreight export table)
-  lastUpdated: "08/12/2026",      // shown under the title
+  lastUpdated: "09/12/2026",      // shown under the title
   pin: "2027",                    // access PIN for agents. Set to "" to switch the PIN screen off.
   baseUrl: "https://todayslogistics.nl" // used for document download links
 };
@@ -223,6 +223,13 @@ try { const p = new URLSearchParams(location.search).get("lang"); const s = loca
 .copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--navy);font-size:13px;cursor:pointer}
 .tag{display:inline-block;background:var(--navyfill);color:#fff;border-radius:6px;padding:2px 10px;font-weight:600;font-size:14px}
 .callout{border-left:4px solid var(--navy);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.creq{padding-left:1.4em;margin:.4em 0 1em}.creq>li{margin:.6em 0;padding-left:.2em}.creq>li::marker{font-weight:700;color:var(--navy)}.creq ul{margin:.4em 0 0;padding-left:1.1em;color:var(--mute);font-size:15px}.creq ul li{margin:.2em 0}
+.tabpanel h4{color:var(--navy);margin:1.2em 0 .4em;font-size:16px}
+.cwarn{border:1px solid var(--line);border-left:4px solid #c98a1e;background:light-dark(#fff8ec,#2e2414);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px}
+.csteps{list-style:none;padding:0;margin:.4em 0 .8em;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:cs}
+.csteps li{counter-increment:cs;background:var(--panel);border-radius:10px;padding:12px 14px 12px 46px;position:relative;font-size:15px;line-height:1.45;border-top:3px solid var(--navyfill)}
+.csteps li::before{content:counter(cs);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:12px;background:var(--navyfill);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.dlk a{align-items:flex-start}.dlk a>span:last-child{display:flex;flex-direction:column;gap:2px;font-weight:500;font-size:13px;color:var(--mute)}.dlk a b{font-size:15px;color:var(--navy);font-weight:600}
 @media(max-width:700px){.kv{grid-template-columns:1fr}}
 .tt{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
 .tt h3{margin:0 0 .2em;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.tt h3 a{font-size:13px;font-weight:600}
@@ -811,12 +818,96 @@ const TL = d => `<div class="tt"><h3>${L2(d.t)}</h3><p class="muted" style="marg
   d.phases.map(ph => `<div class="ph"><b>${L2(ph.n)}</b><ol class="steps">` + ph.s.map(s => `<li><span class="sn">${s[0]}</span><strong>${L2(s[1])}</strong>${s[2] ? `<span class="dur">${L2(s[2])}</span>` : `<span class="dur" style="visibility:hidden">–</span>`}<p>${L2(s[3])}</p>${s[4] ? `<p class="wn">⚠ ${L2(s[4])}</p>` : ""}</li>`).join("") + `</ol></div>`).join("") +
   (d.lead ? `<div class="lt"><b>${L2(d.lead.t)}</b>` + d.lead.bars.map(r => `<div class="r"><span>${L2(r[0])}</span><div class="lbar"><i class="${r[3]?"pk":""}" style="width:${r[2]}%">${L2(r[1])}</i></div></div>`).join("") + `</div>` : "") +
   (d.seg ? `<div class="lt"><b>${L2(d.seg.t)}</b><div class="seg">` + d.seg.parts.map(p => `<span style="background:${p[2]};flex-grow:${p[3]}">${L2(p[0])}<b>${L2(p[1])}</b></span>`).join("") + `<span class="tot">${L2(d.seg.total[0])}<b>${L2(d.seg.total[1])}</b></span></div></div>` : "") + `</div>`;
+const DLS = [["Dutch buyers · Dutch","荷兰买方 · 荷兰语","네덜란드 구매자 · 네덜란드어","Machtiging Directe Vertegenwoordiging","docs/Machtiging-Directe-Vertegenwoordiging.pdf"],["Dutch buyers · English","荷兰买方 · 英语","네덜란드 구매자 · 영어","Authorisation Direct Representation","docs/Authorisation-Direct-Representation.pdf"],["EU buyers","欧盟买方","EU 구매자","Authorisation Fiscal Representation","docs/Authorisation-Fiscal-Representation.pdf"]];
+const DLHTML = `<div class="docs dlk">` + DLS.map(d => `<a href="${d[4]}" download><span class="t">PDF</span><span>${B(esc(d[0]),esc(d[1]),esc(d[2]))}<b>${esc(d[3])}</b></span></a>`).join("") + `</div><p class="note">${B("Download, fill in completely, sign and stamp, and send it back with the required documents.","请下载并完整填写、签字盖章，然后连同所需文件一并发回。","다운로드하여 빠짐없이 작성하고 서명·날인한 후, 필요한 서류와 함께 보내 주십시오.")}</p>`;
+const CUST = `
+<div class="en">
+  <h3 style="margin-top:0">Import on buyers and converting ATA to permanent import</h3>
+  <p>We need the following documents:</p>
+  <ol class="creq">
+    <li><b>Invoice from the shipper to the buyer.</b></li>
+    <li><b>Power of Attorney (POA).</b> See the download links below for the correct POA.
+      <ul><li>The person who signs the POA must be mentioned by name on the supporting documents as fully authorised.</li><li>The signature on the POA must match the copy of the ID.</li><li>Digital signatures are only valid when two-step verification is used.</li><li>The POA must be completed in full, and signed and stamped in the designated areas for the principal.</li></ul></li>
+    <li><b>Chamber of Commerce registration</b>, showing the person who signs the POA as fully authorised.</li>
+    <li><b>Copy of the ID of the person who signs</b>, showing their full name, matching signature, document number and date of birth.</li>
+  </ol>
+  <h3>Clearance process</h3>
+  <div class="callout">We do a <b>fiscal clearance</b>, which means there is <b>no payment of VAT upfront</b>. The VAT is deferred to the country of the principal, and you report it in your quarterly tax return. This saves you paying upfront, and a time-consuming and lengthy VAT refund process in your country.</div>
+  <p class="cwarn">Dutch companies are only exempt from VAT if they have an exemption. Otherwise, payment of VAT on import is mandatory.</p>
+  <h4>Converting an ATA carnet to a permanent import</h4>
+  <ol class="csteps"><li>The cargo must be in our warehouse first.</li><li>The import must be done on the buyer.</li><li>We first do a permanent import, then cross-check it with the ATA carnet.</li><li>Once done, the cargo is released and free to move within the EU.</li></ol>
+  <p><span class="tag">2 days – 1 week</span> This process can take between 2 days and up to a week.</p>
+  <h3>Multiple imports under 1x MAWB/MBL</h3>
+  <p>For multiple imports under 1x MAWB/MBL, each import must be accompanied by a separate HAWB/HBL.</p>
+  <div class="callout"><b>Example:</b> 1x permanent import + 1x temporary import + 1x import on buyer + 1x ATA carnet = <b>4x HAWB/HBL</b>.</div>
+  <ul><li>Multiple ATA carnets: issue a HAWB/HBL per ATA carnet.</li><li>Multiple buyers: issue a HAWB per buyer, consigned on the buyer.</li></ul>
+  <h3>POA extension</h3>
+  <p>We have introduced a check under which the details must be verified approximately <b>every two years</b>.</p>
+  <p>We therefore ask you to have the represented party review the details in the power of attorney and confirm in writing that the company details and the signatory are still correct.</p>
+  <p>If any details have changed (for example a change of address or a change of authorised signatory), we kindly ask that a new power of attorney be completed, together with the required attachments.</p>
+  <p>Until we receive an update, the power of attorney will remain deactivated, although we will of course make sure this does not cause any delays.</p>
+  <h3>Download links</h3>
+</div>
+<div class="zh">
+  <h3 style="margin-top:0">以买方名义进口及将 ATA 转为永久进口</h3>
+  <p>我们需要以下文件：</p>
+  <ol class="creq">
+    <li><b>发货人开给买方的发票。</b></li>
+    <li><b>授权书（POA）。</b>请通过下方下载链接获取正确的授权书。
+      <ul><li>签署授权书的人必须在证明文件中被列明为具有完全授权的人。</li><li>授权书上的签名必须与身份证件复印件上的签名一致。</li><li>电子签名仅在使用两步验证时有效。</li><li>授权书须完整填写，并在委托人指定位置签字盖章。</li></ul></li>
+    <li><b>商会注册证明</b>，须显示签署授权书的人具有完全授权。</li>
+    <li><b>签署人的身份证件复印件</b>，须显示全名、一致的签名、证件号码及出生日期。</li>
+  </ol>
+  <h3>清关流程</h3>
+  <div class="callout">我们采用<b>财务代理清关（fiscal clearance）</b>，即<b>无需预先缴纳增值税</b>。增值税递延至委托人所在国，您需在季度税务申报中申报。这样可免去预先付款，以及在本国办理耗时冗长的增值税退税手续。</div>
+  <p class="cwarn">荷兰公司仅在享有豁免的情况下才可免缴增值税，否则进口时必须缴纳增值税。</p>
+  <h4>将 ATA 单证册转为永久进口</h4>
+  <ol class="csteps"><li>货物须先到达我方仓库。</li><li>须以买方名义进口。</li><li>我们先办理永久进口，然后与 ATA 单证册进行核对。</li><li>完成后，货物即被放行，可在欧盟境内自由流通。</li></ol>
+  <p><span class="tag">2 天 – 1 周</span> 此流程需 2 天至一周不等。</p>
+  <h3>同一主单下多票进口</h3>
+  <p>同一主单 (MAWB/MBL) 下有多票进口时，每票进口须单独出具分单 (HAWB/HBL)。</p>
+  <div class="callout"><b>例如：</b>1 票永久进口 + 1 票临时进口 + 1 票以买方名义进口 + 1 本 ATA 单证册 = <b>4 份 HAWB/HBL</b>。</div>
+  <ul><li>多本 ATA 单证册：每本单证册单独出具一份 HAWB/HBL。</li><li>多个买方：每个买方单独出具一份 HAWB，收货人为该买方。</li></ul>
+  <h3>授权书更新</h3>
+  <p>我们已引入核查机制，授权书信息须约<b>每两年</b>核实一次。</p>
+  <p>因此，请被代理方核对授权书中的信息，并以书面形式确认公司信息及签署人仍然正确。</p>
+  <p>如有任何信息变更（例如地址变更或授权签署人变更），请重新填写授权书并附上所需附件。</p>
+  <p>在收到更新之前，授权书将处于停用状态，但我们当然会确保不会因此造成任何延误。</p>
+  <h3>下载链接</h3>
+</div>
+<div class="ko">
+  <h3 style="margin-top:0">구매자 명의 수입 및 ATA의 영구 수입 전환</h3>
+  <p>다음 서류가 필요합니다:</p>
+  <ol class="creq">
+    <li><b>송하인이 구매자에게 발행한 송장.</b></li>
+    <li><b>위임장(POA).</b> 올바른 위임장은 아래 다운로드 링크를 참조해 주십시오.
+      <ul><li>위임장 서명자는 증빙 서류에 전권을 가진 자로 이름이 명시되어 있어야 합니다.</li><li>위임장의 서명은 신분증 사본의 서명과 일치해야 합니다.</li><li>전자 서명은 2단계 인증을 사용한 경우에만 유효합니다.</li><li>위임장은 빠짐없이 작성하고, 위임인(principal)용 지정란에 서명 및 날인해야 합니다.</li></ul></li>
+    <li><b>상공회의소 등록 증명서</b> — 위임장 서명자가 전권을 가진 자로 표시되어 있어야 합니다.</li>
+    <li><b>서명자의 신분증 사본</b> — 성명 전체, 일치하는 서명, 문서 번호 및 생년월일이 표시되어야 합니다.</li>
+  </ol>
+  <h3>통관 절차</h3>
+  <div class="callout">당사는 <b>재정 대리 통관(fiscal clearance)</b>을 진행하므로 <b>부가세를 선납하지 않습니다</b>. 부가세는 위임인 국가로 이연되며, 분기별 세금 신고 시 신고하시면 됩니다. 이를 통해 선납 부담과 자국에서의 길고 번거로운 부가세 환급 절차를 줄일 수 있습니다.</div>
+  <p class="cwarn">네덜란드 기업은 면제 자격이 있는 경우에만 부가세가 면제되며, 그렇지 않은 경우 수입 시 부가세 납부가 의무입니다.</p>
+  <h4>ATA 까르네의 영구 수입 전환</h4>
+  <ol class="csteps"><li>화물이 먼저 당사 창고에 입고되어야 합니다.</li><li>수입은 구매자 명의로 진행해야 합니다.</li><li>먼저 영구 수입을 진행한 후 ATA 까르네와 대조 확인합니다.</li><li>완료되면 화물이 반출되어 EU 내에서 자유롭게 이동할 수 있습니다.</li></ol>
+  <p><span class="tag">2일 – 1주일</span> 이 절차는 2일에서 최대 1주일이 소요될 수 있습니다.</p>
+  <h3>하나의 MAWB/MBL로 복수 수입</h3>
+  <p>하나의 MAWB/MBL로 복수 수입하는 경우, 수입 건마다 별도의 HAWB/HBL이 필요합니다.</p>
+  <div class="callout"><b>예시:</b> 영구 수입 1건 + 임시 수입 1건 + 구매자 명의 수입 1건 + ATA 까르네 1건 = <b>HAWB/HBL 4건</b>.</div>
+  <ul><li>복수의 ATA 까르네: 까르네별로 HAWB/HBL을 발행해 주십시오.</li><li>복수의 구매자: 구매자별로 해당 구매자를 수하인으로 하는 HAWB를 발행해 주십시오.</li></ul>
+  <h3>위임장 갱신</h3>
+  <p>당사는 약 <b>2년마다</b> 정보를 확인하는 점검 절차를 도입했습니다.</p>
+  <p>따라서 피대리인이 위임장의 정보를 검토하고, 회사 정보와 서명자가 여전히 정확함을 서면으로 확인해 주시기 바랍니다.</p>
+  <p>변경된 정보가 있는 경우(예: 주소 변경 또는 권한 있는 서명자 변경), 필요한 첨부 서류와 함께 새 위임장을 작성해 주시기 바랍니다.</p>
+  <p>업데이트를 받을 때까지 위임장은 비활성화 상태로 유지되지만, 이로 인해 지연이 발생하지 않도록 최선을 다하겠습니다.</p>
+  <h3>다운로드 링크</h3>
+</div>` + DLHTML;
 const modes = [
   {id:"air", n:B("Airfreight","空运"), html:`<div class="kv"><div><p>${preAlert("air@todayslogistics.nl")}</p><p><span class="tag">${B("AMS airport","阿姆斯特丹机场")}</span> ${B("Arrival deadline: <b>10 working days</b> before the build-up of the show.","到达截止：展会布展开始前 <b>10 个工作日</b>。")}</p></div><div>${H("Consignee","收货人",1)}${addr(CONS)}${H("Notify","通知方")}${addr("Todays Value Added Logistics B.V.\nE-mail: air@todayslogistics.nl")}</div></div>${TL(AIR_TT)}`},
   {id:"sea", n:B("Sea freight","海运"), html:`<div class="kv"><div><p>${preAlert("sea@todayslogistics.nl")}</p><p><span class="tag">${B("RTM seaport","鹿特丹港")}</span> ${B("Arrival deadline: <b>14 working days</b> before start of the build-up period.","到达截止：布展期开始前 <b>14 个工作日</b>。")}</p><p>${B("For rail, book under incoterms <b>DAP T1 to Aalsmeer</b>.","铁路运输请按 <b>DAP T1 至 Aalsmeer</b> 条款订舱。")}</p></div><div>${H("Consignee","收货人",1)}${addr(CONS)}${H("Notify","通知方")}${addr("Todays Value Added Logistics B.V.\nE-mail: sea@todayslogistics.nl")}</div></div>${TL(SEA_TT)}`},
   {id:"road", n:B("Road freight","陆运"), html:`<div class="kv"><div><p>${preAlert("events@todayslogistics.nl")}</p><p><span class="tag">${B("Aalsmeer warehouse","Aalsmeer 仓库")}</span> ${B("Arrival: <b>5 working days</b> before the build-up of the show.","到达：展会布展开始前 <b>5 个工作日</b>。")}</p><p>${HOURS}</p></div><div>${H("Consignee","收货人",1)}${addr(CONS)}${H("Notify","通知方")}${addr("Todays Value Added Logistics B.V.\nE-mail: events@todayslogistics.nl")}</div></div>`},
   {id:"rail", n:B("Rail","铁路"), html:`<div class="kv"><div><p>${preAlert("sea@todayslogistics.nl")}</p><ul class="en"><li>All cargo needs to be booked on <b>DAP terms + T1</b> to our warehouse.</li><li>NCTS: <b>NL000432</b></li><li>Shipments need to be pre-advised; delivery dates are approved as per our schedule.</li><li>Customs documents need to be pre-advised at the latest <b>24 hours before arrival</b>.</li></ul><ul class="zh"><li>所有货物须按 <b>DAP 条款 + T1</b> 订舱至我方仓库。</li><li>NCTS：<b>NL000432</b></li><li>货物须提前预报，送货日期按我方时间表确认。</li><li>海关文件最迟须在<b>到达前 24 小时</b>预报。</li></ul><ul class="ko"><li>모든 화물은 당사 창고까지 <b>DAP 조건 + T1</b>으로 예약해야 합니다.</li><li>NCTS: <b>NL000432</b></li><li>화물은 사전 통지해야 하며, 배송일은 당사 일정에 따라 승인됩니다.</li><li>세관 서류는 늦어도 <b>도착 24시간 전</b>까지 사전 통지해야 합니다.</li></ul><p>${HOURS}</p></div><div>${H("Consignee","收货人",1)}${addr("Todays Value Added Logistics B.V.\nRietwijkeroordweg 52\n1432 JG Aalsmeer\nThe Netherlands")}</div></div>`},
-  {id:"multi", n:B("Multiple imports","多票进口"), html:`<p>${B("For multiple imports under 1x MAWB/MBL, each import must be accompanied by a separate HAWB/HBL.","同一主单 (MAWB/MBL) 下有多票进口时，每票进口须单独出具分单 (HAWB/HBL)。")}</p><div class="callout">${B("<b>Example:</b> 1x permanent import + 1x temporary import + 1x import on buyer + 1x ATA carnet = <b>4x HAWB/HBL</b>.","<b>例如：</b>1 票永久进口 + 1 票临时进口 + 1 票以买方名义进口 + 1 本 ATA 单证册 = <b>4 份 HAWB/HBL</b>。")}</div><ul class="en"><li>Multiple ATA carnets: issue a HAWB/HBL per ATA carnet.</li><li>Multiple buyers: issue a HAWB per buyer, consigned on the buyer.</li></ul><ul class="zh"><li>多本 ATA 单证册：每本单证册单独出具一份 HAWB/HBL。</li><li>多个买方：每个买方单独出具一份 HAWB，收货人为该买方。</li></ul><ul class="ko"><li>복수의 ATA 까르네: 까르네별로 HAWB/HBL을 발행해 주십시오.</li><li>복수의 구매자: 구매자별로 해당 구매자를 수하인으로 하는 HAWB를 발행해 주십시오.</li></ul>`},
+  {id:"customs", n:B("Customs","清关","통관"), html:CUST},
   {id:"docs-in", n:B("Documents","单证"), html:`<div class="kv"><div><p>${B("Documents such as ATA carnets which are not yet subject to e-ATA should be sent to the address shown.","尚未实行电子 ATA (e-ATA) 的 ATA 单证册等文件，请寄送至右侧地址。")}</p><p>${B("Each ATA needs to be accompanied by a <b>draft AWB/BL/shipment no.</b>","每本 ATA 须附上<b>运单/提单草稿或货件编号</b>。")}</p><p>${HOURS}</p></div><div>${H("Send to","寄送地址",1)}${addr(CONS)}${H("Notify","通知方")}${addr("Todays Value Added Logistics B.V.\nE-mail: events@todayslogistics.nl")}</div></div>`}
 ];
 const tabsEl = document.getElementById("modeTabs"), panelsEl = document.getElementById("modePanels");
