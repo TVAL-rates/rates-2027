@@ -1,0 +1,296 @@
+[
+ {
+  "match": "Le Bourget",
+  "country": "FR",
+  "region": "IDF",
+  "city": "Paris"
+ },
+ {
+  "match": "La Defense",
+  "country": "FR",
+  "region": "IDF",
+  "city": "Paris"
+ },
+ {
+  "match": "Paris",
+  "country": "FR",
+  "region": "IDF",
+  "city": "Paris"
+ },
+ {
+  "match": "Montpellier",
+  "country": "FR",
+  "region": "OCC",
+  "city": "Montpellier"
+ },
+ {
+  "match": "Lyon",
+  "country": "FR",
+  "region": "ARA",
+  "city": "Lyon"
+ },
+ {
+  "match": "Cannes",
+  "country": "FR",
+  "region": "PAC",
+  "city": "Cannes"
+ },
+ {
+  "match": "Düsseldorf",
+  "country": "DE",
+  "region": "NW",
+  "city": "Düsseldorf"
+ },
+ {
+  "match": "Dusseldorf",
+  "country": "DE",
+  "region": "NW",
+  "city": "Düsseldorf"
+ },
+ {
+  "match": "Cologne",
+  "country": "DE",
+  "region": "NW",
+  "city": "Cologne"
+ },
+ {
+  "match": "Essen",
+  "country": "DE",
+  "region": "NW",
+  "city": "Essen"
+ },
+ {
+  "match": "Munchen",
+  "country": "DE",
+  "region": "BY",
+  "city": "Munich"
+ },
+ {
+  "match": "Munich",
+  "country": "DE",
+  "region": "BY",
+  "city": "Munich"
+ },
+ {
+  "match": "Nurenberg",
+  "country": "DE",
+  "region": "BY",
+  "city": "Nuremberg"
+ },
+ {
+  "match": "Nuremberg",
+  "country": "DE",
+  "region": "BY",
+  "city": "Nuremberg"
+ },
+ {
+  "match": "Augsburg",
+  "country": "DE",
+  "region": "BY",
+  "city": "Augsburg"
+ },
+ {
+  "match": "Frankfurt",
+  "country": "DE",
+  "region": "HE",
+  "city": "Frankfurt"
+ },
+ {
+  "match": "Stuttgart",
+  "country": "DE",
+  "region": "BW",
+  "city": "Stuttgart"
+ },
+ {
+  "match": "Friedrichshafen",
+  "country": "DE",
+  "region": "BW",
+  "city": "Friedrichshafen"
+ },
+ {
+  "match": "Leipzig",
+  "country": "DE",
+  "region": "SN",
+  "city": "Leipzig"
+ },
+ {
+  "match": "Berlin",
+  "country": "DE",
+  "region": "BE",
+  "city": "Berlin"
+ },
+ {
+  "match": "Hannover",
+  "country": "DE",
+  "region": "NI",
+  "city": "Hannover"
+ },
+ {
+  "match": "Hamburg",
+  "country": "DE",
+  "region": "HH",
+  "city": "Hamburg"
+ },
+ {
+  "match": "Florence",
+  "country": "IT",
+  "region": "FI",
+  "city": "Florence"
+ },
+ {
+  "match": "Rome",
+  "country": "IT",
+  "region": "RM",
+  "city": "Rome"
+ },
+ {
+  "match": "Bologna",
+  "country": "IT",
+  "region": "BO",
+  "city": "Bologna"
+ },
+ {
+  "match": "Rimini",
+  "country": "IT",
+  "region": "RN",
+  "city": "Rimini"
+ },
+ {
+  "match": "Milan",
+  "country": "IT",
+  "region": "MI",
+  "city": "Milan"
+ },
+ {
+  "match": "Madrid",
+  "country": "ES",
+  "region": "MD",
+  "city": "Madrid"
+ },
+ {
+  "match": "Barcelona",
+  "country": "ES",
+  "region": "CT",
+  "city": "Barcelona"
+ },
+ {
+  "match": "Nadarzyn",
+  "country": "PL",
+  "region": "",
+  "city": "Nadarzyn (Warsaw)"
+ },
+ {
+  "match": "Warsaw",
+  "country": "PL",
+  "region": "",
+  "city": "Warsaw"
+ },
+ {
+  "match": "Kielce",
+  "country": "PL",
+  "region": "",
+  "city": "Kielce"
+ },
+ {
+  "match": "Poznan",
+  "country": "PL",
+  "region": "",
+  "city": "Poznań"
+ },
+ {
+  "match": "Poznań",
+  "country": "PL",
+  "region": "",
+  "city": "Poznań"
+ },
+ {
+  "match": "Brussel",
+  "country": "BE",
+  "region": "",
+  "city": "Brussels"
+ },
+ {
+  "match": "Ghent",
+  "country": "BE",
+  "region": "",
+  "city": "Ghent"
+ },
+ {
+  "match": "Thessaloniki",
+  "country": "GR",
+  "region": "",
+  "city": "Thessaloniki"
+ },
+ {
+  "match": "Jankoping",
+  "country": "SE",
+  "region": "",
+  "city": "Jönköping"
+ },
+ {
+  "match": "Stockholm",
+  "country": "SE",
+  "region": "",
+  "city": "Stockholm"
+ },
+ {
+  "match": "Prague",
+  "country": "CZ",
+  "region": "",
+  "city": "Prague"
+ },
+ {
+  "match": "Vienna",
+  "country": "AT",
+  "region": "",
+  "city": "Vienna"
+ },
+ {
+  "match": "London",
+  "country": "GB",
+  "region": "ENG",
+  "city": "London"
+ },
+ {
+  "match": "Birmingham",
+  "country": "GB",
+  "region": "ENG",
+  "city": "Birmingham"
+ },
+ {
+  "match": "Bucharest",
+  "country": "RO",
+  "region": "",
+  "city": "Bucharest"
+ },
+ {
+  "match": "Copenhagen",
+  "country": "DK",
+  "region": "",
+  "city": "Copenhagen"
+ },
+ {
+  "match": "Utrecht",
+  "country": "NL",
+  "region": "",
+  "city": "Utrecht"
+ },
+ {
+  "match": "Amsterdam",
+  "country": "NL",
+  "region": "",
+  "city": "Amsterdam"
+ },
+ {
+  "match": "Rotterdam",
+  "country": "NL",
+  "region": "",
+  "city": "Rotterdam"
+ },
+ {
+  "match": "Gorinchem",
+  "country": "NL",
+  "region": "",
+  "city": "Gorinchem"
+ }
+]
