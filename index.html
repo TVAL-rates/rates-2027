@@ -38,7 +38,25 @@ button,input,select{font:inherit;font-size:16px}
 window.CONFIG = {
   fuelSurcharge: 15,              // % fuel surcharge shown on top and used in all calculations
   airFuelSecurity: 0.95,          // EUR per kg CW: airfreight export Fuel & Security Surcharge (shown on top and in the Airfreight export table)
-  lastUpdated: "09/12/2026",      // shown under the title
+  lastUpdated: "20/12/2026",      // shown under the title
+  // Holiday closures: warehouse closed from "from" to "to" (incl.), fully operational again on "reopen". Dates as YYYY-MM-DD.
+  closures: [
+    { from: "2026-12-25", to: "2027-01-03", reopen: "2027-01-04", name: ["Christmas & New Year closure", "圣诞及新年休息", "성탄절 및 신정 휴무"] }
+  ],
+  // Dutch public holidays (source: rijksoverheid.nl). On these days the warehouse is closed and the office works remotely with limited service.
+  holidays: [
+    ["2027-01-01", "New Year's Day", "Nieuwjaarsdag"],
+    ["2027-03-26", "Good Friday", "Goede Vrijdag"],
+    ["2027-03-28", "Easter Sunday", "Eerste Paasdag"],
+    ["2027-03-29", "Easter Monday", "Tweede Paasdag"],
+    ["2027-04-27", "King's Day", "Koningsdag"],
+    ["2027-05-05", "Liberation Day", "Bevrijdingsdag"],
+    ["2027-05-06", "Ascension Day", "Hemelvaartsdag"],
+    ["2027-05-16", "Whit Sunday", "Eerste Pinksterdag"],
+    ["2027-05-17", "Whit Monday", "Tweede Pinksterdag"],
+    ["2027-12-25", "Christmas Day", "Eerste Kerstdag"],
+    ["2027-12-26", "Boxing Day", "Tweede Kerstdag"]
+  ],
   pin: "2027",                    // access PIN for agents. Set to "" to switch the PIN screen off.
   baseUrl: "https://todayslogistics.nl" // used for document download links
 };
@@ -114,19 +132,20 @@ try { const p = new URLSearchParams(location.search).get("lang"); const s = loca
   <small><span class="en">Chapters</span><span class="zh">章节</span><span class="ko">목차</span></small>
   <a href="#top"><i>·</i><span class="en">Overview &amp; Fuel Surcharge</span><span class="zh">概览与燃油附加费</span><span class="ko">개요 및 유류할증료</span></a>
   <a href="#instructions"><i>1</i><span class="en">Shipping Instructions</span><span class="zh">发货指示</span><span class="ko">선적 지침</span></a>
-  <a href="#tariff"><i>2</i><span class="en">Import &amp; Export Rates</span><span class="zh">进出口费率</span><span class="ko">수입·수출 요율</span></a>
-  <a href="#booth"><i>3</i><span class="en">Delivery &amp; Collection Rates</span><span class="zh">送货与提货费率</span><span class="ko">배송·수거 요율</span></a>
-  <a href="#warehouse"><i>4</i><span class="en">Warehouse Handling</span><span class="zh">仓库操作</span><span class="ko">창고 작업</span></a>
-  <a href="#onsite"><i>5</i><span class="en">On-Site Handling</span><span class="zh">现场操作</span><span class="ko">현장 작업</span></a>
-  <a href="#general"><i>6</i><span class="en">General Charges</span><span class="zh">一般费用</span><span class="ko">일반 요금</span></a>
-  <a href="#conditions"><i>7</i><span class="en">Conditions</span><span class="zh">条款</span><span class="ko">조건</span></a>
-  <a href="#forbidden"><i>8</i><span class="en">Forbidden Items</span><span class="zh">禁运物品</span><span class="ko">반입 금지 품목</span></a>
-  <a href="#ce"><i>9</i><span class="en">CE Certification</span><span class="zh">CE 认证</span><span class="ko">CE 인증</span></a>
-  <a href="#steel"><i>10</i><span class="en">Legislation On Steel Products</span><span class="zh">钢铁产品法规</span><span class="ko">철강 제품 법규</span></a>
-  <a href="#eudr"><i>11</i><span class="en">EU Deforestation Regulation</span><span class="zh">欧盟零毁林法规</span><span class="ko">EU 산림전용방지규정</span></a>
-  <a href="#exclusions"><i>12</i><span class="en">Exclusions</span><span class="zh">不包含项目</span><span class="ko">불포함 항목</span></a>
-  <a href="#pay"><i>13</i><span class="en">Company Details &amp; Payment</span><span class="zh">公司信息与付款</span><span class="ko">회사 정보 및 결제</span></a>
-  <a href="#docs"><i>14</i><span class="en">Documents</span><span class="zh">文件下载</span><span class="ko">문서 다운로드</span></a>
+  <a href="#hours"><i>2</i><span class="en">Opening Hours &amp; Holidays</span><span class="zh">营业时间与节假日</span><span class="ko">운영 시간 및 휴일</span></a>
+  <a href="#tariff"><i>3</i><span class="en">Import &amp; Export Rates</span><span class="zh">进出口费率</span><span class="ko">수입·수출 요율</span></a>
+  <a href="#booth"><i>4</i><span class="en">Delivery &amp; Collection Rates</span><span class="zh">送货与提货费率</span><span class="ko">배송·수거 요율</span></a>
+  <a href="#warehouse"><i>5</i><span class="en">Warehouse Handling</span><span class="zh">仓库操作</span><span class="ko">창고 작업</span></a>
+  <a href="#onsite"><i>6</i><span class="en">On-Site Handling</span><span class="zh">现场操作</span><span class="ko">현장 작업</span></a>
+  <a href="#general"><i>7</i><span class="en">General Charges</span><span class="zh">一般费用</span><span class="ko">일반 요금</span></a>
+  <a href="#conditions"><i>8</i><span class="en">Conditions</span><span class="zh">条款</span><span class="ko">조건</span></a>
+  <a href="#forbidden"><i>9</i><span class="en">Forbidden Items</span><span class="zh">禁运物品</span><span class="ko">반입 금지 품목</span></a>
+  <a href="#ce"><i>10</i><span class="en">CE Certification</span><span class="zh">CE 认证</span><span class="ko">CE 인증</span></a>
+  <a href="#steel"><i>11</i><span class="en">Legislation On Steel Products</span><span class="zh">钢铁产品法规</span><span class="ko">철강 제품 법규</span></a>
+  <a href="#eudr"><i>12</i><span class="en">EU Deforestation Regulation</span><span class="zh">欧盟零毁林法规</span><span class="ko">EU 산림전용방지규정</span></a>
+  <a href="#exclusions"><i>13</i><span class="en">Exclusions</span><span class="zh">不包含项目</span><span class="ko">불포함 항목</span></a>
+  <a href="#pay"><i>14</i><span class="en">Company Details &amp; Payment</span><span class="zh">公司信息与付款</span><span class="ko">회사 정보 및 결제</span></a>
+  <a href="#docs"><i>15</i><span class="en">Documents</span><span class="zh">文件下载</span><span class="ko">문서 다운로드</span></a>
   <div class="fuelmini"><span class="en">Fuel surcharge now</span><span class="zh">当前燃油附加费</span><span class="ko">현재 유류할증료</span><b><span class="fs">15</span>%</b><span class="en">Air export fuel &amp; security</span><span class="zh">空运出口燃油及安全</span><span class="ko">항공 수출 유류·보안</span><b>€ <span class="afs">0,95</span>/kg</b></div>
 </nav>
 <main>
@@ -173,6 +192,7 @@ try { const p = new URLSearchParams(location.search).get("lang"); const s = loca
       <p class="legal">한국어 번역은 참고용입니다. 영문과 차이가 있을 경우 영문이 우선합니다.</p>
     </div>
 
+    <div id="closureNote" class="cnote" hidden></div>
     <div class="fuel" role="note" aria-labelledby="fuelH">
       <h2 id="fuelH"><span class="en">FUEL SURCHARGES</span><span class="zh">燃油附加费</span><span class="ko">유류할증료</span></h2>
       <div class="pct"><span class="fs">15</span>%</div>
@@ -267,6 +287,50 @@ try { const p = new URLSearchParams(location.search).get("lang"); const s = loca
     </div>
     <div class="tabs" role="tablist" id="modeTabs"></div>
     <div id="modePanels"></div>
+  </div>
+</section>
+
+<!-- Opening hours & holidays -->
+<style>
+.hrs{border-top:1px solid var(--line)}
+.ohs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0 24px}
+.ohs>div{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ohs b.k{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
+.lg{display:grid;gap:10px;margin:14px 0 22px}
+.lg>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:15px}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st.wc{background:var(--red);color:#fff}.st.or{background:#c98a1e;color:#fff}.st.we{background:var(--panel);color:var(--mute);border:1px solid var(--line)}.st.op{background:#2f8f5b;color:#fff}
+.clo{background:var(--navyfill);color:#fff;border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;margin-bottom:24px}
+.clo .rng{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.15;white-space:nowrap}
+.clo .rng small{display:block;font-size:13px;font-weight:600;opacity:.8;margin-bottom:4px}
+.clo p{margin:0 0 4px}.clo .re{font-weight:700;color:#9ff0c0}
+#holTable td.past{opacity:.45}
+#holTable tr.we td{color:var(--mute)}
+#holTable td .nl{display:block;font-size:12px;color:var(--mute)}
+.cnote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;border-radius:12px;padding:12px 16px;margin-top:20px;background:var(--navyfill);color:#fff}
+.cnote.now{background:var(--red)}
+.cnote b{font-size:15px}.cnote span{font-size:14px;opacity:.92}.cnote a{color:#fff}
+.cnote::before{content:"";grid-row:1/3;width:12px;height:12px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 4px rgba(255,209,102,.3)}
+@media(max-width:700px){.ohs{grid-template-columns:1fr}.clo{grid-template-columns:1fr}}
+</style>
+<section class="band hrs" id="hours">
+  <div class="wrap">
+    <h2><span class="en">Opening Hours &amp; Holidays</span><span class="zh">营业时间与节假日</span><span class="ko">운영 시간 및 휴일</span></h2>
+    <div class="ohs">
+      <div><b class="k"><span class="en">Warehouse Aalsmeer</span><span class="zh">Aalsmeer 仓库</span><span class="ko">Aalsmeer 창고</span></b>
+        <span class="en">Receiving and loading: Monday – Friday<br>08:30 – 13:00 // 13:30 – 16:30</span><span class="zh">收货及装货：周一至周五<br>08:30 – 13:00 // 13:30 – 16:30</span><span class="ko">입고 및 상차: 월–금<br>08:30 – 13:00 // 13:30 – 16:30</span></div>
+      <div><b class="k"><span class="en">Office Montfoort</span><span class="zh">Montfoort 办公室</span><span class="ko">Montfoort 사무실</span></b>
+        <span class="en">Monday – Friday, on working days.<br>Use the team mailboxes under Shipping Instructions.</span><span class="zh">周一至周五（工作日）。<br>请使用“发货指示”中的团队邮箱联系我们。</span><span class="ko">월–금 (영업일).<br>‘선적 지침’에 있는 팀 메일함을 이용해 주십시오.</span></div>
+    </div>
+    <h3><span class="en">On Dutch public holidays</span><span class="zh">荷兰公共节假日期间</span><span class="ko">네덜란드 공휴일</span></h3>
+    <div class="lg">
+      <div><span class="st wc"><span class="en">Warehouse closed</span><span class="zh">仓库关闭</span><span class="ko">창고 휴무</span></span><span><span class="en">No receiving, loading, collections or deliveries at our warehouse.</span><span class="zh">我方仓库不收货、不装货，也不安排提货或送货。</span><span class="ko">당사 창고의 입고, 상차, 수거 및 배송이 모두 중단됩니다.</span></span></div>
+      <div><span class="st or"><span class="en">Office: limited service</span><span class="zh">办公室：有限服务</span><span class="ko">사무실: 제한 운영</span></span><span><span class="en">Our team works remotely with a small crew and only handles urgent issues on shipments that are already under way. New bookings, quotes and other requests are picked up on the next working day.</span><span class="zh">我们的团队以少量人员远程办公，仅处理正在运输中货物的紧急问题。新订舱、报价及其他请求将在下一个工作日处理。</span><span class="ko">소수 인원이 원격으로 근무하며, 이미 진행 중인 화물의 긴급 사안만 처리합니다. 신규 부킹, 견적 및 기타 요청은 다음 영업일에 처리됩니다.</span></span></div>
+    </div>
+    <div class="clo" id="closureCard"></div>
+    <h3><span class="en">Public holidays 2027</span><span class="zh">2027 年公共节假日</span><span class="ko">2027년 공휴일</span></h3>
+    <div class="card" style="padding:0;overflow:hidden"><table class="stack" id="holTable"></table></div>
+    <p class="note"><span class="en">Please plan arrivals around these dates: deadlines in working days do not count weekends or public holidays.</span><span class="zh">请据此安排货物到达时间：以工作日计算的截止期限不包括周末及公共节假日。</span><span class="ko">도착 일정을 계획할 때 참고해 주십시오. 영업일 기준 마감일에는 주말과 공휴일이 포함되지 않습니다.</span></p>
   </div>
 </section>
 
@@ -1030,6 +1094,50 @@ document.getElementById("coTable").innerHTML = CO.map(r => `<tr><td>${B(esc(r[0]
 const DOCS = [["Terms & Conditions","条款与条件","/s/Todays-Value-Added-Logistics-BV-Event-Exhibition-Logistics-Terms-Conditions.pdf","PDF"],["Shipment Manifest Template","货物清单模板","/s/Todays_Shipment_Manifest_Template.xlsx","XLSX"]];
 document.getElementById("docList").innerHTML = DOCS.map(d => `<a href="${esc(C.baseUrl + d[2])}"><span class="t">${d[3]}</span>${B(esc(d[0]),esc(d[1]))}</a>`).join("");
 
+
+/* ---------- Opening hours & holidays ---------- */
+const HZH = {"New Year's Day":"元旦","Good Friday":"耶稣受难日","Easter Sunday":"复活节","Easter Monday":"复活节星期一","King's Day":"国王节","Liberation Day":"解放日","Ascension Day":"耶稣升天节","Whit Sunday":"圣灵降临节","Whit Monday":"圣灵降临节星期一","Christmas Day":"圣诞节","Boxing Day":"节礼日（圣诞节第二天）"};
+const HKO = {"New Year's Day":"신정","Good Friday":"성금요일","Easter Sunday":"부활절","Easter Monday":"부활절 월요일","King's Day":"국왕의 날","Liberation Day":"해방 기념일","Ascension Day":"예수 승천일","Whit Sunday":"성령 강림절","Whit Monday":"성령 강림 월요일","Christmas Day":"크리스마스","Boxing Day":"크리스마스 다음 날"};
+const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const loc = () => ({zh:"zh-CN", ko:"ko-KR"})[lang()] || "en-GB";
+const dfmt = (d, o) => d.toLocaleDateString(loc(), o);
+const dshort = d => dfmt(d, {weekday:"short", day:"2-digit", month:"2-digit", year:"numeric"});
+const dlong = d => dfmt(d, {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+const today0 = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const ST = {
+  wc: B("Warehouse closed","仓库关闭","창고 휴무"),
+  or: B("Office: limited service","办公室：有限服务","사무실: 제한 운영"),
+  we: B("Weekend","周末","주말")
+};
+const renderHours = () => {
+  const t0 = today0();
+  // holiday table
+  const H = (C.holidays || []).map(x => ({d: pd(x[0]), en: x[1], nl: x[2]}));
+  document.getElementById("holTable").innerHTML =
+    `<thead><tr><th>${B("Date","日期","날짜")}</th><th>${B("Holiday","节日","공휴일")}</th><th>${B("Warehouse","仓库","창고")}</th><th>${B("Office","办公室","사무실")}</th></tr></thead><tbody>` +
+    H.map(x => { const we = x.d.getDay() === 0 || x.d.getDay() === 6, past = x.d < t0;
+      const nm = B(esc(x.en), esc(HZH[x.en] || x.en), esc(HKO[x.en] || x.en));
+      return `<tr class="${we ? "we" : ""}"><td class="${past ? "past" : ""}" style="white-space:nowrap">${esc(dshort(x.d))}</td><td class="${past ? "past" : ""}">${nm}<span class="nl">${esc(x.nl)}</span></td>` +
+        (we ? `<td colspan="2"><span class="st we">${ST.we}</span></td>` : `<td><span class="st wc">${ST.wc}</span></td><td><span class="st or">${ST.or}</span></td>`) + `</tr>`; }).join("") + `</tbody>`;
+  // closure card (first closure that has not ended)
+  const cl = (C.closures || []).map(c => ({...c, f: pd(c.from), t: pd(c.to), r: pd(c.reopen)})).filter(c => c.r > t0).sort((a,b) => a.f - b.f)[0];
+  const card = document.getElementById("closureCard"), note = document.getElementById("closureNote");
+  if (!cl) { card.hidden = true; note.hidden = true; return; }
+  card.hidden = false;
+  const nm = B(esc(cl.name[0]), esc(cl.name[1]), esc(cl.name[2]));
+  const rngTxt = `${dfmt(cl.f, {day:"2-digit", month:"2-digit", year:"numeric"})} – ${dfmt(cl.t, {day:"2-digit", month:"2-digit", year:"numeric"})}`;
+  card.innerHTML = `<div class="rng"><small>${nm}</small>${esc(rngTxt)}</div><div>` +
+    `<p>${B("The warehouse is closed during this period. The office works remotely with limited service for urgent issues on running shipments.","此期间仓库关闭。办公室远程办公，仅为运输中货物的紧急问题提供有限服务。","이 기간 동안 창고는 휴무입니다. 사무실은 원격으로 근무하며, 진행 중인 화물의 긴급 사안에 한해 제한적으로 운영됩니다.")}</p>` +
+    `<p class="re">${B("Fully operational again: ","全面恢复运营：","정상 운영 재개: ")}${esc(dlong(cl.r))}</p></div>`;
+  // cover notice: from 21 days before the closure until it ends
+  const inNow = t0 >= cl.f && t0 <= cl.t, soon = !inNow && (cl.f - t0) <= 21*864e5;
+  if (inNow || soon) {
+    note.hidden = false; note.className = "cnote" + (inNow ? " now" : "");
+    note.innerHTML = inNow
+      ? `<b>${B("Warehouse closed for the holidays until ","仓库节假日关闭至 ","다음 날짜까지 창고 휴무: ")}${esc(dlong(cl.t))}</b><span>${B("Fully operational again on ","全面恢复运营日期：","정상 운영 재개일: ")}${esc(dlong(cl.r))}. ${B("Office: limited remote service for urgent issues only.","办公室：远程有限服务，仅处理紧急问题。","사무실: 긴급 사안에 한해 원격 제한 운영.")} <a href="#hours">${B("Details","详情","자세히")}</a></span>`
+      : `<b>${nm}: ${esc(rngTxt)}</b><span>${B("Warehouse closed, office limited remote service. Fully operational again on ","仓库关闭，办公室远程有限服务。全面恢复运营日期：","창고 휴무, 사무실 원격 제한 운영. 정상 운영 재개일: ")}${esc(dlong(cl.r))}. <a href="#hours">${B("Details","详情","자세히")}</a></span>`;
+  } else note.hidden = true;
+};
 /* ---------- Render + filter + language ---------- */
 let filt = "all";
 const q = document.getElementById("q");
@@ -1038,7 +1146,7 @@ const render = () => {
   document.getElementById("whGrid").innerHTML = cardHTML(OTHER[0], 1);
   document.getElementById("gcGrid").innerHTML = cardHTML(OTHER[1], 1);
   document.getElementById("boothTable").innerHTML = boothHTML();
-  venueOpts(); applyFilter(); calc();
+  venueOpts(); applyFilter(); calc(); renderHours();
 };
 const applyFilter = () => {
   const s = q.value.trim().toLowerCase();
