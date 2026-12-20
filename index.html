@@ -41,11 +41,12 @@ window.CONFIG = {
   lastUpdated: "20/12/2026",      // shown under the title
   // Holiday closures: warehouse closed from "from" to "to" (incl.), fully operational again on "reopen". Dates as YYYY-MM-DD.
   closures: [
-    { from: "2026-12-25", to: "2027-01-03", reopen: "2027-01-04", name: ["Christmas & New Year closure", "圣诞及新年休息", "성탄절 및 신정 휴무"] }
+    { from: "2026-12-25", to: "2027-01-03", reopen: "2027-01-04", name: ["Christmas & New Year closure (Netherlands)", "圣诞及新年休息（荷兰）", "성탄절 및 신정 휴무 (네덜란드)"] }
   ],
   // Dutch public holidays (source: rijksoverheid.nl). On these days the warehouse is closed and the office works remotely with limited service.
+  // Add "office-closed" as 4th value when the office is fully closed that day.
   holidays: [
-    ["2027-01-01", "New Year's Day", "Nieuwjaarsdag"],
+    ["2027-01-01", "New Year's Day", "Nieuwjaarsdag", "office-closed"],
     ["2027-03-26", "Good Friday", "Goede Vrijdag"],
     ["2027-03-28", "Easter Sunday", "Eerste Paasdag"],
     ["2027-03-29", "Easter Monday", "Tweede Paasdag"],
@@ -132,7 +133,7 @@ try { const p = new URLSearchParams(location.search).get("lang"); const s = loca
   <small><span class="en">Chapters</span><span class="zh">章节</span><span class="ko">목차</span></small>
   <a href="#top"><i>·</i><span class="en">Overview &amp; Fuel Surcharge</span><span class="zh">概览与燃油附加费</span><span class="ko">개요 및 유류할증료</span></a>
   <a href="#instructions"><i>1</i><span class="en">Shipping Instructions</span><span class="zh">发货指示</span><span class="ko">선적 지침</span></a>
-  <a href="#hours"><i>2</i><span class="en">Opening Hours &amp; Holidays</span><span class="zh">营业时间与节假日</span><span class="ko">운영 시간 및 휴일</span></a>
+  <a href="#hours"><i>2</i><span class="en">Opening Hours &amp; Dutch Holidays</span><span class="zh">营业时间与荷兰节假日</span><span class="ko">운영 시간 및 네덜란드 휴일</span></a>
   <a href="#tariff"><i>3</i><span class="en">Import &amp; Export Rates</span><span class="zh">进出口费率</span><span class="ko">수입·수출 요율</span></a>
   <a href="#booth"><i>4</i><span class="en">Delivery &amp; Collection Rates</span><span class="zh">送货与提货费率</span><span class="ko">배송·수거 요율</span></a>
   <a href="#warehouse"><i>5</i><span class="en">Warehouse Handling</span><span class="zh">仓库操作</span><span class="ko">창고 작업</span></a>
@@ -299,7 +300,8 @@ try { const p = new URLSearchParams(location.search).get("lang"); const s = loca
 .lg{display:grid;gap:10px;margin:14px 0 22px}
 .lg>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:15px}
 .st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.st.wc{background:var(--red);color:#fff}.st.or{background:#c98a1e;color:#fff}.st.we{background:var(--panel);color:var(--mute);border:1px solid var(--line)}.st.op{background:#2f8f5b;color:#fff}
+.st.wc{background:var(--red);color:#fff}.st.oc{background:#6b1020;color:#fff}
+.nlonly{margin:0 0 20px}.st.or{background:#c98a1e;color:#fff}.st.we{background:var(--panel);color:var(--mute);border:1px solid var(--line)}.st.op{background:#2f8f5b;color:#fff}
 .clo{background:var(--navyfill);color:#fff;border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;margin-bottom:24px}
 .clo .rng{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.15;white-space:nowrap}
 .clo .rng small{display:block;font-size:13px;font-weight:600;opacity:.8;margin-bottom:4px}
@@ -315,22 +317,24 @@ try { const p = new URLSearchParams(location.search).get("lang"); const s = loca
 </style>
 <section class="band hrs" id="hours">
   <div class="wrap">
-    <h2><span class="en">Opening Hours &amp; Holidays</span><span class="zh">营业时间与节假日</span><span class="ko">운영 시간 및 휴일</span></h2>
+    <h2><span class="en">Opening Hours &amp; Dutch Holidays</span><span class="zh">营业时间与荷兰节假日</span><span class="ko">운영 시간 및 네덜란드 휴일</span></h2>
     <div class="ohs">
       <div><b class="k"><span class="en">Warehouse Aalsmeer</span><span class="zh">Aalsmeer 仓库</span><span class="ko">Aalsmeer 창고</span></b>
         <span class="en">Receiving and loading: Monday – Friday<br>08:30 – 13:00 // 13:30 – 16:30</span><span class="zh">收货及装货：周一至周五<br>08:30 – 13:00 // 13:30 – 16:30</span><span class="ko">입고 및 상차: 월–금<br>08:30 – 13:00 // 13:30 – 16:30</span></div>
       <div><b class="k"><span class="en">Office Montfoort</span><span class="zh">Montfoort 办公室</span><span class="ko">Montfoort 사무실</span></b>
         <span class="en">Monday – Friday, on working days.<br>Use the team mailboxes under Shipping Instructions.</span><span class="zh">周一至周五（工作日）。<br>请使用“发货指示”中的团队邮箱联系我们。</span><span class="ko">월–금 (영업일).<br>‘선적 지침’에 있는 팀 메일함을 이용해 주십시오.</span></div>
     </div>
+    <div class="callout nlonly"><b><span class="en">Dutch public holidays only.</span><span class="zh">仅限荷兰公共节假日。</span><span class="ko">네덜란드 공휴일에만 해당합니다.</span></b> <span class="en">The holidays and closures on this page are public holidays in <b>the Netherlands</b>. They apply only to our warehouse in Aalsmeer and our office in Montfoort. Public holidays in other countries (origin, destination, transit or the venue's country) are not listed here – please check those with your local partners and the venue.</span><span class="zh">本页所列节假日及休息安排均为<b>荷兰</b>的公共节假日，仅适用于我们位于 Aalsmeer 的仓库和位于 Montfoort 的办公室。其他国家（起运地、目的地、中转地或展会所在国）的公共节假日不在此列，请与当地合作伙伴及展馆确认。</span><span class="ko">이 페이지의 휴일 및 휴무 일정은 <b>네덜란드</b> 공휴일이며, Aalsmeer 창고와 Montfoort 사무실에만 적용됩니다. 다른 국가(출발지, 도착지, 경유지 또는 전시장 소재국)의 공휴일은 포함되어 있지 않으니, 현지 파트너 및 전시장에 확인해 주십시오.</span></div>
     <h3><span class="en">On Dutch public holidays</span><span class="zh">荷兰公共节假日期间</span><span class="ko">네덜란드 공휴일</span></h3>
     <div class="lg">
       <div><span class="st wc"><span class="en">Warehouse closed</span><span class="zh">仓库关闭</span><span class="ko">창고 휴무</span></span><span><span class="en">No receiving, loading, collections or deliveries at our warehouse.</span><span class="zh">我方仓库不收货、不装货，也不安排提货或送货。</span><span class="ko">당사 창고의 입고, 상차, 수거 및 배송이 모두 중단됩니다.</span></span></div>
       <div><span class="st or"><span class="en">Office: limited service</span><span class="zh">办公室：有限服务</span><span class="ko">사무실: 제한 운영</span></span><span><span class="en">Our team works remotely with a small crew and only handles urgent issues on shipments that are already under way. New bookings, quotes and other requests are picked up on the next working day.</span><span class="zh">我们的团队以少量人员远程办公，仅处理正在运输中货物的紧急问题。新订舱、报价及其他请求将在下一个工作日处理。</span><span class="ko">소수 인원이 원격으로 근무하며, 이미 진행 중인 화물의 긴급 사안만 처리합니다. 신규 부킹, 견적 및 기타 요청은 다음 영업일에 처리됩니다.</span></span></div>
+      <div><span class="st oc"><span class="en">Office closed</span><span class="zh">办公室关闭</span><span class="ko">사무실 휴무</span></span><span><span class="en">New Year's Day: the office is fully closed. We are back on the next working day.</span><span class="zh">元旦：办公室全天关闭，下一个工作日恢复办公。</span><span class="ko">신정: 사무실이 완전히 휴무하며, 다음 영업일에 업무를 재개합니다.</span></span></div>
     </div>
     <div class="clo" id="closureCard"></div>
-    <h3><span class="en">Public holidays 2027</span><span class="zh">2027 年公共节假日</span><span class="ko">2027년 공휴일</span></h3>
+    <h3><span class="en">Dutch public holidays 2027 (the Netherlands only)</span><span class="zh">2027 年荷兰公共节假日（仅限荷兰）</span><span class="ko">2027년 네덜란드 공휴일 (네덜란드에만 해당)</span></h3>
     <div class="card" style="padding:0;overflow:hidden"><table class="stack" id="holTable"></table></div>
-    <p class="note"><span class="en">Please plan arrivals around these dates: deadlines in working days do not count weekends or public holidays.</span><span class="zh">请据此安排货物到达时间：以工作日计算的截止期限不包括周末及公共节假日。</span><span class="ko">도착 일정을 계획할 때 참고해 주십시오. 영업일 기준 마감일에는 주말과 공휴일이 포함되지 않습니다.</span></p>
+    <p class="note"><span class="en">Please plan arrivals around these dates: deadlines in working days do not count weekends or Dutch public holidays.</span><span class="zh">请据此安排货物到达时间：以工作日计算的截止期限不包括周末及荷兰公共节假日。</span><span class="ko">도착 일정을 계획할 때 참고해 주십시오. 영업일 기준 마감일에는 주말과 네덜란드 공휴일이 포함되지 않습니다.</span></p>
   </div>
 </section>
 
@@ -1107,35 +1111,38 @@ const today0 = () => { const t = new Date(); return new Date(t.getFullYear(), t.
 const ST = {
   wc: B("Warehouse closed","仓库关闭","창고 휴무"),
   or: B("Office: limited service","办公室：有限服务","사무실: 제한 운영"),
-  we: B("Weekend","周末","주말")
+  we: B("Weekend","周末","주말"),
+  oc: B("Office closed","办公室关闭","사무실 휴무")
 };
 const renderHours = () => {
   const t0 = today0();
   // holiday table
-  const H = (C.holidays || []).map(x => ({d: pd(x[0]), en: x[1], nl: x[2]}));
+  const H = (C.holidays || []).map(x => ({d: pd(x[0]), en: x[1], nl: x[2], oc: x[3] === "office-closed"}));
   document.getElementById("holTable").innerHTML =
-    `<thead><tr><th>${B("Date","日期","날짜")}</th><th>${B("Holiday","节日","공휴일")}</th><th>${B("Warehouse","仓库","창고")}</th><th>${B("Office","办公室","사무실")}</th></tr></thead><tbody>` +
+    `<thead><tr><th>${B("Date","日期","날짜")}</th><th>${B("Dutch public holiday","荷兰公共节假日","네덜란드 공휴일")}</th><th>${B("Warehouse","仓库","창고")}</th><th>${B("Office","办公室","사무실")}</th></tr></thead><tbody>` +
     H.map(x => { const we = x.d.getDay() === 0 || x.d.getDay() === 6, past = x.d < t0;
       const nm = B(esc(x.en), esc(HZH[x.en] || x.en), esc(HKO[x.en] || x.en));
       return `<tr class="${we ? "we" : ""}"><td class="${past ? "past" : ""}" style="white-space:nowrap">${esc(dshort(x.d))}</td><td class="${past ? "past" : ""}">${nm}<span class="nl">${esc(x.nl)}</span></td>` +
-        (we ? `<td colspan="2"><span class="st we">${ST.we}</span></td>` : `<td><span class="st wc">${ST.wc}</span></td><td><span class="st or">${ST.or}</span></td>`) + `</tr>`; }).join("") + `</tbody>`;
+        (we ? `<td colspan="2"><span class="st we">${ST.we}</span></td>` : `<td><span class="st wc">${ST.wc}</span></td><td>${x.oc ? `<span class="st oc">${ST.oc}</span>` : `<span class="st or">${ST.or}</span>`}</td>`) + `</tr>`; }).join("") + `</tbody>`;
   // closure card (first closure that has not ended)
   const cl = (C.closures || []).map(c => ({...c, f: pd(c.from), t: pd(c.to), r: pd(c.reopen)})).filter(c => c.r > t0).sort((a,b) => a.f - b.f)[0];
   const card = document.getElementById("closureCard"), note = document.getElementById("closureNote");
   if (!cl) { card.hidden = true; note.hidden = true; return; }
   card.hidden = false;
   const nm = B(esc(cl.name[0]), esc(cl.name[1]), esc(cl.name[2]));
+  const ocDays = (C.holidays || []).filter(x => x[3] === "office-closed").map(x => pd(x[0])).filter(d => d >= cl.f && d <= cl.t);
+  const ocTxt = ocDays.length ? " " + B("Office fully closed on ","办公室全天关闭：","사무실 전일 휴무: ") + esc(ocDays.map(d => dlong(d)).join(", ")) + "." : "";
   const rngTxt = `${dfmt(cl.f, {day:"2-digit", month:"2-digit", year:"numeric"})} – ${dfmt(cl.t, {day:"2-digit", month:"2-digit", year:"numeric"})}`;
   card.innerHTML = `<div class="rng"><small>${nm}</small>${esc(rngTxt)}</div><div>` +
-    `<p>${B("The warehouse is closed during this period. The office works remotely with limited service for urgent issues on running shipments.","此期间仓库关闭。办公室远程办公，仅为运输中货物的紧急问题提供有限服务。","이 기간 동안 창고는 휴무입니다. 사무실은 원격으로 근무하며, 진행 중인 화물의 긴급 사안에 한해 제한적으로 운영됩니다.")}</p>` +
+    `<p>${B("Our Dutch warehouse in Aalsmeer is closed during this period. The office works remotely with limited service for urgent issues on running shipments.","此期间我们位于荷兰 Aalsmeer 的仓库关闭。办公室远程办公，仅为运输中货物的紧急问题提供有限服务。","이 기간 동안 네덜란드 Aalsmeer 창고는 휴무입니다. 사무실은 원격으로 근무하며, 진행 중인 화물의 긴급 사안에 한해 제한적으로 운영됩니다.")}${ocTxt}</p>` +
     `<p class="re">${B("Fully operational again: ","全面恢复运营：","정상 운영 재개: ")}${esc(dlong(cl.r))}</p></div>`;
   // cover notice: from 21 days before the closure until it ends
   const inNow = t0 >= cl.f && t0 <= cl.t, soon = !inNow && (cl.f - t0) <= 21*864e5;
   if (inNow || soon) {
     note.hidden = false; note.className = "cnote" + (inNow ? " now" : "");
     note.innerHTML = inNow
-      ? `<b>${B("Warehouse closed for the holidays until ","仓库节假日关闭至 ","다음 날짜까지 창고 휴무: ")}${esc(dlong(cl.t))}</b><span>${B("Fully operational again on ","全面恢复运营日期：","정상 운영 재개일: ")}${esc(dlong(cl.r))}. ${B("Office: limited remote service for urgent issues only.","办公室：远程有限服务，仅处理紧急问题。","사무실: 긴급 사안에 한해 원격 제한 운영.")} <a href="#hours">${B("Details","详情","자세히")}</a></span>`
-      : `<b>${nm}: ${esc(rngTxt)}</b><span>${B("Warehouse closed, office limited remote service. Fully operational again on ","仓库关闭，办公室远程有限服务。全面恢复运营日期：","창고 휴무, 사무실 원격 제한 운영. 정상 운영 재개일: ")}${esc(dlong(cl.r))}. <a href="#hours">${B("Details","详情","자세히")}</a></span>`;
+      ? `<b>${B("Our Dutch warehouse is closed for the holidays until ","我们的荷兰仓库节假日关闭至 ","네덜란드 창고 휴무 기간 종료일: ")}${esc(dlong(cl.t))}</b><span>${B("Fully operational again on ","全面恢复运营日期：","정상 운영 재개일: ")}${esc(dlong(cl.r))}. ${B("Office: limited remote service for urgent issues only.","办公室：远程有限服务，仅处理紧急问题。","사무실: 긴급 사안에 한해 원격 제한 운영.")}${ocTxt} <a href="#hours">${B("Details","详情","자세히")}</a></span>`
+      : `<b>${nm}: ${esc(rngTxt)}</b><span>${B("Our Dutch warehouse is closed, the office gives limited remote service. Fully operational again on ","我们的荷兰仓库关闭，办公室远程有限服务。全面恢复运营日期：","네덜란드 창고 휴무, 사무실 원격 제한 운영. 정상 운영 재개일: ")}${esc(dlong(cl.r))}.${ocTxt} <a href="#hours">${B("Details","详情","자세히")}</a></span>`;
   } else note.hidden = true;
 };
 /* ---------- Render + filter + language ---------- */
