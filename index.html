@@ -907,9 +907,9 @@ const txs = s => (TD() && TD()[s]) ? esc(TD()[s]) : esc(s);
 const CONS_SEA = "Todays Value Added Logistics B.V.\nTasveld 14\n3417 XS Montfoort\nThe Netherlands\nVAT: NL860641740B01\nEORI: NL860641740";
 const CONS = "Todays Value Added Logistics B.V.\nRietwijkeroordweg 52\n1432 JG Aalsmeer\nThe Netherlands\nVAT: NL860641740B01\nEORI: NL860641740";
 const UNLOAD = `<div class="unl">${B(
- "<b class=\"t\">Unloading reference required</b><p>Shipments delivered to our warehouse by a carrier that we did not arrange are only accepted with an <b>unloading reference</b>. The reference consists of our file number (<b>SH-XXXXX</b>) and the shipment number.</p><p><b>Always ask us for a reference before you ship.</b> Cargo that arrives without one may be refused.</p>",
- "<b class=\"t\">须提供卸货参考号</b><p>由非我方安排的承运人送至我们仓库的货物，必须附有<b>卸货参考号</b>方可接收。参考号由我们的档案号（<b>SH-XXXXX</b>）和货物编号组成。</p><p><b>发货前请务必向我们索取参考号。</b>没有参考号的货物可能会被拒收。</p>",
- "<b class=\"t\">하역 참조번호 필수</b><p>당사가 수배하지 않은 운송사가 당사 창고로 배송하는 화물은 <b>하역 참조번호</b>가 있어야만 인수됩니다. 참조번호는 당사 파일 번호(<b>SH-XXXXX</b>)와 화물 번호로 구성됩니다.</p><p><b>발송 전에 반드시 당사에 참조번호를 요청해 주십시오.</b> 참조번호 없이 도착한 화물은 인수가 거절될 수 있습니다.</p>")}</div>`;
+ "<b class=\"t\">Unloading reference required</b><p>Shipments delivered to our warehouse by a carrier that we did not arrange are only accepted with an <b>unloading reference</b>. The reference consists of our file number (<b>SH-XXXXX</b>) and the shipment number.</p><p><b>Always ask <a href=\"mailto:events@todayslogistics.nl\">events@todayslogistics.nl</a> for a reference before you ship.</b> Cargo that arrives without one may be refused.</p>",
+ "<b class=\"t\">须提供卸货参考号</b><p>由非我方安排的承运人送至我们仓库的货物，必须附有<b>卸货参考号</b>方可接收。参考号由我们的档案号（<b>SH-XXXXX</b>）和货物编号组成。</p><p><b>发货前请务必向 <a href=\"mailto:events@todayslogistics.nl\">events@todayslogistics.nl</a> 索取参考号。</b>没有参考号的货物可能会被拒收。</p>",
+ "<b class=\"t\">하역 참조번호 필수</b><p>당사가 수배하지 않은 운송사가 당사 창고로 배송하는 화물은 <b>하역 참조번호</b>가 있어야만 인수됩니다. 참조번호는 당사 파일 번호(<b>SH-XXXXX</b>)와 화물 번호로 구성됩니다.</p><p><b>발송 전에 반드시 <a href=\"mailto:events@todayslogistics.nl\">events@todayslogistics.nl</a> 로 참조번호를 요청해 주십시오.</b> 참조번호 없이 도착한 화물은 인수가 거절될 수 있습니다.</p>")}</div>`;
 const HOURS = B("Receiving hours: Mon – Fri 08:30 – 13:00 // 13:30 – 16:30", "收货时间：周一至周五 08:30 – 13:00 // 13:30 – 16:30");
 const addr = t => `<pre class="addr">${esc(t)}<button class="copy" type="button">${B("Copy","复制")}</button></pre>`;
 const H = (en, z, first) => `<h3${first?' style="margin-top:0"':''}>${B(en,z)}</h3>`;
