@@ -51,16 +51,16 @@ Intermot Cologne
 R+T Stuttgart
 E-World-Energy Essen
 BIOFACH Nuremberg
-Euroshop Dusseldorf
 EuroCIS Dusseldorf
 Stone Expo Warsaw
 E-commerce Berlin Expo
 HortiContact Gorinchem
 INHORGENTA Munich
-IBS Lyon
 Lineapelle Milan
+IBS Lyon
 Warsaw HVAC Expo Nadarzyn (Warsaw)
 MEBLE POLSKA Poznań
+ADDIT3D Bilbao
 Anuga FoodTec Cologne
 didacta Hannover
 Kids’ Time Kielce
@@ -72,6 +72,8 @@ ECR Vienna
 IWA Nuremberg
 Prowein Düsseldorf
 StocExpo Rotterdam
+Warsaw Gift & Deco
+Asia Pacific Sourcing Koln
 KEY Energy Rimini
 ACE London
 INTERNORGA Hamburg
@@ -87,7 +89,6 @@ Cosmoprof Bologna
 SITL Paris
 Green Energy Bucharest
 AMWC Cannes
-Bauma Munchen
 Hannover Messe
 In-Cosmetics Barcelona
 FESPA Munich

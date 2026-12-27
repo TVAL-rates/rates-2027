@@ -473,9 +473,10 @@
    ],
    "reg": {
     "CT": "Catalonia",
-    "MD": "Community of Madrid"
+    "MD": "Community of Madrid",
+    "PV": "Basque Country"
    },
-   "src": "BOE 13/10/2026 (fiestas laborales 2027), Generalitat de Catalunya, Comunidad and Ayuntamiento de Madrid, Ajuntament de Barcelona",
+   "src": "BOE 13/10/2026 (fiestas laborales 2027), Generalitat de Catalunya, Comunidad and Ayuntamiento de Madrid, Ajuntament de Barcelona, Gobierno Vasco Decreto 90/2026 (calendario laboral Euskadi 2027), Diputación Foral de Bizkaia / BOB 22/09/2026 (fiestas locales 2027)",
    "hol": [
     [
      "2027-01-01",
@@ -505,7 +506,8 @@
      "Maundy Thursday",
      {
       "r": [
-       "MD"
+       "MD",
+       "PV"
       ]
      }
     ],
@@ -521,7 +523,8 @@
      "Easter Monday",
      {
       "r": [
-       "CT"
+       "CT",
+       "PV"
       ]
      }
     ],
@@ -562,6 +565,16 @@
      }
     ],
     [
+     "2027-07-31",
+     "San Ignacio de Loyola",
+     "St Ignatius of Loyola (Bizkaia, local)",
+     {
+      "c": [
+       "Bilbao"
+      ]
+     }
+    ],
+    [
      "2027-08-15",
      "Asunción de la Virgen",
      "Assumption Day",
@@ -574,6 +587,16 @@
      {
       "r": [
        "MD"
+      ]
+     }
+    ],
+    [
+     "2027-08-27",
+     "Viernes de Aste Nagusia",
+     "Friday of Aste Nagusia / Semana Grande (local)",
+     {
+      "c": [
+       "Bilbao"
       ]
      }
     ],
@@ -594,6 +617,16 @@
      {
       "c": [
        "Barcelona"
+      ]
+     }
+    ],
+    [
+     "2027-10-07",
+     "Aniversario del primer Gobierno Vasco",
+     "Anniversary of the first Basque Government",
+     {
+      "r": [
+       "PV"
       ]
      }
     ],

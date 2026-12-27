@@ -292,5 +292,17 @@
   "country": "NL",
   "region": "",
   "city": "Gorinchem"
+ },
+ {
+  "match": "Bilbao",
+  "country": "ES",
+  "region": "PV",
+  "city": "Bilbao"
+ },
+ {
+  "match": "Koln",
+  "country": "DE",
+  "region": "NW",
+  "city": "Cologne"
  }
 ]
