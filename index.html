@@ -38,7 +38,7 @@ button,input,select{font:inherit;font-size:16px}
 window.CONFIG = {
   fuelSurcharge: 15,              // % fuel surcharge shown on top and used in all calculations
   airFuelSecurity: 0.95,          // EUR per kg CW: airfreight export Fuel & Security Surcharge (shown on top and in the Airfreight export table)
-  lastUpdated: "21/12/2026",      // shown under the title
+  lastUpdated: "28/12/2026",      // shown under the title
   // Holiday closures: warehouse closed from "from" to "to" (incl.), fully operational again on "reopen". Dates as YYYY-MM-DD.
   closures: [
     { from: "2026-12-25", to: "2027-01-03", reopen: "2027-01-04", name: ["Christmas & New Year closure (Netherlands)", "圣诞及新年休息（荷兰）", "성탄절 및 신정 휴무 (네덜란드)"] }
@@ -55,6 +55,7 @@ window.CONFIG = {
     ["2027-05-06", "Ascension Day", "Hemelvaartsdag"],
     ["2027-05-16", "Whit Sunday", "Eerste Pinksterdag"],
     ["2027-05-17", "Whit Monday", "Tweede Pinksterdag"],
+    ["2027-12-24", "Company memorial day for Justin", "Herdenkingsdag Justin Koppies", "memorial"],   // company day, not a public holiday: open as usual, a minute of silence
     ["2027-12-25", "Christmas Day", "Eerste Kerstdag"],
     ["2027-12-26", "Boxing Day", "Tweede Kerstdag"]
   ],
@@ -847,6 +848,8 @@ summary{cursor:pointer;font-weight:600;color:var(--navy);padding:12px 0;min-heig
 .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .docs a{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;font-weight:600;min-height:64px}
 .docs a span.t{font-size:12px;font-weight:700;color:#fff;background:var(--navyfill);border-radius:4px;padding:2px 6px}
+.memorial{background:#233d00;color:#fff;text-align:center;padding:56px 20px 60px}.memorial .mem-slogan{width:96px;height:auto;display:block;margin:0 auto 30px}.memorial small{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:10px}.memorial h2{color:#fff;font-size:clamp(26px,3.4vw,36px);margin:0 0 8px;font-weight:600;letter-spacing:.02em}.memorial h2::after{display:none}.memorial p{margin:0;font-size:16px;opacity:.9}.memorial .ln{width:40px;height:1px;background:rgba(255,255,255,.4);margin:22px auto}
+.st.mem{background:#233d00;color:#fff}
 footer{background:var(--navyfill);color:#dfe6f5;font-size:14px}footer a{color:#fff}
 @media print{.top,.side,#gate,.filters,.calc,.copy,.sw{display:none!important}.layout{display:block}.band{padding:16px 0}.alt{background:none}details{border:0}.card,.callout,.no li{break-inside:avoid-page}h2{break-after:avoid}body{font-size:12px}.dl div{background:none;color:#20346a;border:1px solid #20346a}.tabpanel[hidden]{display:block!important}}
 </style>
@@ -855,6 +858,12 @@ footer{background:var(--navyfill);color:#dfe6f5;font-size:14px}footer a{color:#f
     <h2><span class="en">Documents</span><span class="zh">文件下载</span><span class="ko">문서 다운로드</span></h2>
     <div class="docs" id="docList"></div>
   </div>
+</section>
+<section class="memorial" aria-label="In memory of Justin Koppies">
+  <svg class="mem-slogan" viewBox="0 0 80 126" role="img" aria-label="It is what it is" fill="currentColor"><defs><path id="jk1" d="M 6.58 0 L 0.7 0 L 0.7 -0.28 C 1.57 -0.28 2 -0.47 2 -0.84 L 2 -19.58 C 2 -19.95 1.57 -20.14 0.7 -20.14 L 0.7 -20.41 L 6.58 -20.41 L 6.58 -20.14 C 5.71 -20.14 5.28 -19.95 5.28 -19.58 L 5.28 -0.84 C 5.28 -0.47 5.71 -0.28 6.58 -0.28 Z M 6.58 0 "/><path id="jk2" d="M 14.09 -20.41 L 14.09 -17.2 C 13.11 -17.2 12.41 -17.33 12 -17.58 C 11.59 -17.84 11.27 -18.27 11.05 -18.88 C 10.86 -19.31 10.59 -19.61 10.23 -19.78 C 9.89 -19.95 9.58 -20.05 9.3 -20.08 C 9.02 -20.12 8.88 -20.14 8.88 -20.14 L 8.88 -0.84 C 8.88 -0.47 9.3 -0.28 10.17 -0.28 L 10.17 0 L 4.27 0 L 4.27 -0.28 C 5.13 -0.28 5.56 -0.47 5.56 -0.84 L 5.56 -20.14 C 5.56 -20.14 5.42 -20.12 5.14 -20.08 C 4.86 -20.05 4.54 -19.95 4.19 -19.78 C 3.84 -19.61 3.58 -19.31 3.39 -18.88 C 3.16 -18.27 2.84 -17.84 2.42 -17.58 C 2.02 -17.33 1.32 -17.2 0.34 -17.2 L 0.34 -20.41 Z M 14.09 -20.41 "/><path id="jk3" d="M 12.55 -5.31 C 12.57 -4.5 12.38 -3.68 11.97 -2.84 C 11.56 -2.02 10.91 -1.34 10 -0.8 C 9.09 -0.27 7.91 0 6.44 0 C 5.18 0 4.09 -0.25 3.17 -0.75 C 2.27 -1.25 1.57 -1.89 1.08 -2.69 C 0.59 -3.48 0.34 -4.33 0.34 -5.25 C 0.34 -6.13 0.6 -6.85 1.11 -7.41 C 1.63 -7.97 2.23 -8.25 2.91 -8.25 C 3.51 -8.25 4.01 -8.02 4.41 -7.55 C 4.8 -7.08 4.96 -6.58 4.89 -6.05 C 4.85 -5.55 4.7 -5.18 4.44 -4.92 C 4.18 -4.67 3.89 -4.51 3.59 -4.44 C 3.29 -4.36 3.04 -4.34 2.83 -4.38 C 2.43 -4.41 2.11 -4.36 1.86 -4.2 C 1.62 -4.05 1.55 -3.68 1.64 -3.08 C 1.75 -2.59 2.05 -2.12 2.52 -1.69 C 2.98 -1.26 3.56 -0.91 4.25 -0.66 C 4.94 -0.41 5.66 -0.28 6.44 -0.28 C 7.59 -0.28 8.53 -0.57 9.25 -1.16 C 9.98 -1.74 10.34 -2.43 10.34 -3.22 C 10.34 -4.24 9.95 -5.19 9.16 -6.06 C 8.36 -6.94 7.33 -7.84 6.05 -8.77 C 4.27 -10.1 3 -11.27 2.23 -12.27 C 1.46 -13.27 1.05 -14.33 1.02 -15.45 C 0.96 -16.49 1.22 -17.39 1.78 -18.14 C 2.34 -18.89 3.07 -19.45 3.95 -19.83 C 4.84 -20.21 5.73 -20.41 6.64 -20.41 C 7.71 -20.41 8.65 -20.19 9.45 -19.77 C 10.25 -19.34 10.88 -18.8 11.34 -18.16 C 11.8 -17.52 12.03 -16.86 12.03 -16.19 C 12.03 -15.53 11.84 -15.04 11.45 -14.7 C 11.07 -14.38 10.63 -14.22 10.14 -14.22 C 9.63 -14.22 9.19 -14.39 8.83 -14.75 C 8.46 -15.1 8.29 -15.55 8.31 -16.08 C 8.34 -16.47 8.44 -16.79 8.61 -17.02 C 8.79 -17.25 8.97 -17.45 9.16 -17.61 C 9.34 -17.77 9.49 -17.95 9.59 -18.14 C 9.7 -18.33 9.69 -18.57 9.58 -18.88 C 9.41 -19.34 9.03 -19.68 8.44 -19.88 C 7.84 -20.07 7.24 -20.16 6.64 -20.14 C 5.98 -20.14 5.37 -19.97 4.8 -19.62 C 4.23 -19.29 3.78 -18.85 3.44 -18.31 C 3.1 -17.78 2.95 -17.18 2.97 -16.5 C 3.02 -15.89 3.27 -15.31 3.73 -14.75 C 4.2 -14.19 4.8 -13.63 5.52 -13.09 C 6.24 -12.56 7 -12.02 7.8 -11.47 C 8.59 -10.93 9.34 -10.35 10.05 -9.73 C 10.75 -9.12 11.34 -8.45 11.81 -7.72 C 12.28 -7 12.52 -6.2 12.55 -5.31 Z M 12.55 -5.31 "/><path id="jk4" d="M 19.41 -20.14 L 19.41 -20.41 L 22.47 -20.41 L 22.47 -20.14 C 21.94 -20.14 21.55 -20.11 21.33 -20.06 C 21.11 -20.02 20.98 -19.89 20.94 -19.67 L 15.17 0 L 11.39 -12.8 L 7.66 0 L 1.89 -19.61 C 1.82 -19.87 1.65 -20.02 1.39 -20.06 C 1.14 -20.11 0.79 -20.14 0.34 -20.14 L 0.34 -20.41 L 6.19 -20.41 L 6.19 -20.14 C 5.83 -20.14 5.57 -20.12 5.39 -20.09 C 5.22 -20.07 5.18 -19.93 5.25 -19.67 L 9.12 -6.33 L 11.19 -13.56 L 9.41 -19.61 C 9.33 -19.87 9.19 -20.02 8.97 -20.06 C 8.75 -20.11 8.45 -20.14 8.08 -20.14 L 8.08 -20.41 L 13.84 -20.41 L 13.84 -20.14 C 13.39 -20.16 13.08 -20.15 12.89 -20.11 C 12.71 -20.08 12.67 -19.93 12.77 -19.67 L 16.64 -6.33 L 20.45 -19.67 C 20.52 -19.89 20.46 -20.02 20.28 -20.06 C 20.11 -20.11 19.82 -20.14 19.41 -20.14 Z M 19.41 -20.14 "/><path id="jk5" d="M 14.41 -20.41 L 14.41 -20.14 C 13.54 -20.14 13.11 -19.95 13.11 -19.58 L 13.11 -0.84 C 13.11 -0.47 13.54 -0.28 14.41 -0.28 L 14.41 0 L 9.05 0 L 9.05 -0.28 C 9.27 -0.28 9.45 -0.31 9.59 -0.38 C 9.75 -0.45 9.83 -0.59 9.83 -0.8 L 9.83 -10.06 L 5.28 -10.06 L 5.28 -0.8 C 5.28 -0.59 5.35 -0.45 5.5 -0.38 C 5.66 -0.31 5.84 -0.28 6.05 -0.28 L 6.05 0 L 0.7 0 L 0.7 -0.28 C 1.57 -0.28 2 -0.47 2 -0.84 L 2 -19.58 C 2 -19.95 1.57 -20.14 0.7 -20.14 L 0.7 -20.41 L 6.05 -20.41 L 6.05 -20.14 C 5.84 -20.14 5.66 -20.1 5.5 -20.03 C 5.35 -19.96 5.28 -19.82 5.28 -19.61 L 5.28 -10.34 L 9.83 -10.34 L 9.83 -19.61 C 9.83 -19.82 9.75 -19.96 9.59 -20.03 C 9.45 -20.1 9.27 -20.14 9.05 -20.14 L 9.05 -20.41 Z M 14.41 -20.41 "/><path id="jk6" d="M 8 -20.41 L 13.59 -0.8 C 13.66 -0.52 13.83 -0.37 14.08 -0.33 C 14.34 -0.3 14.69 -0.28 15.14 -0.28 L 15.14 0 L 9.23 0 L 9.23 -0.28 C 9.63 -0.28 9.91 -0.3 10.08 -0.33 C 10.25 -0.37 10.3 -0.5 10.23 -0.73 L 9.27 -4.19 L 3.36 -4.19 L 2.34 -0.7 C 2.29 -0.49 2.35 -0.37 2.53 -0.33 C 2.71 -0.3 3 -0.28 3.42 -0.28 L 3.42 0 L 0.34 0 L 0.34 -0.28 C 0.88 -0.28 1.25 -0.3 1.45 -0.34 C 1.65 -0.39 1.79 -0.52 1.86 -0.73 L 7.48 -20.41 Z M 6.33 -14.58 L 3.42 -4.47 L 9.19 -4.47 Z M 6.33 -14.58 "/></defs><use href="#jk1" x="13.7" y="25.7"/><use href="#jk2" x="21.0" y="25.7"/><use href="#jk1" x="43.4" y="25.7"/><use href="#jk3" x="50.7" y="25.7"/><use href="#jk4" x="5.8" y="74.4"/><use href="#jk5" x="28.6" y="74.4"/><use href="#jk6" x="43.7" y="74.4"/><use href="#jk2" x="57.1" y="74.4"/><use href="#jk1" x="13.7" y="123.1"/><use href="#jk2" x="21.0" y="123.1"/><use href="#jk1" x="43.4" y="123.1"/><use href="#jk3" x="50.7" y="123.1"/></svg>
+  <small><span class="en">In loving memory of our colleague</span><span class="zh">深切怀念我们的同事</span><span class="ko">사랑하는 동료를 추모하며</span></small>
+  <h2>Justin Koppies</h2>
+  <p><span class="en">10 September 1986 – 24 December 2026</span><span class="zh">1986年9月10日 – 2026年12月24日</span><span class="ko">1986년 9월 10일 – 2026년 12월 24일</span></p>
 </section>
 <footer class="band">
   <b>Today’s Value Added Logistics B.V.</b> · Tasveld 14, 3417 XS Montfoort, The Netherlands · +31 (0) 348 478016 · <a href="mailto:events@todayslogistics.nl">events@todayslogistics.nl</a>
@@ -1157,8 +1166,8 @@ document.getElementById("docList").innerHTML = DOCS.map(d => `<a href="${esc(C.b
 
 
 /* ---------- Opening hours & holidays ---------- */
-const HZH = {"New Year's Day":"元旦","Good Friday":"耶稣受难日","Easter Sunday":"复活节","Easter Monday":"复活节星期一","King's Day":"国王节","Liberation Day":"解放日","Ascension Day":"耶稣升天节","Whit Sunday":"圣灵降临节","Whit Monday":"圣灵降临节星期一","Christmas Day":"圣诞节","Boxing Day":"节礼日（圣诞节第二天）"};
-const HKO = {"New Year's Day":"신정","Good Friday":"성금요일","Easter Sunday":"부활절","Easter Monday":"부활절 월요일","King's Day":"국왕의 날","Liberation Day":"해방 기념일","Ascension Day":"예수 승천일","Whit Sunday":"성령 강림절","Whit Monday":"성령 강림 월요일","Christmas Day":"크리스마스","Boxing Day":"크리스마스 다음 날"};
+const HZH = {"Company memorial day for Justin":"Justin 公司纪念日","New Year's Day":"元旦","Good Friday":"耶稣受难日","Easter Sunday":"复活节","Easter Monday":"复活节星期一","King's Day":"国王节","Liberation Day":"解放日","Ascension Day":"耶稣升天节","Whit Sunday":"圣灵降临节","Whit Monday":"圣灵降临节星期一","Christmas Day":"圣诞节","Boxing Day":"节礼日（圣诞节第二天）"};
+const HKO = {"Company memorial day for Justin":"Justin 회사 추모일","New Year's Day":"신정","Good Friday":"성금요일","Easter Sunday":"부활절","Easter Monday":"부활절 월요일","King's Day":"국왕의 날","Liberation Day":"해방 기념일","Ascension Day":"예수 승천일","Whit Sunday":"성령 강림절","Whit Monday":"성령 강림 월요일","Christmas Day":"크리스마스","Boxing Day":"크리스마스 다음 날"};
 const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
 const loc = () => ({zh:"zh-CN", ko:"ko-KR"})[lang()] || "en-GB";
 const dfmt = (d, o) => d.toLocaleDateString(loc(), o);
@@ -1174,13 +1183,13 @@ const ST = {
 const renderHours = () => {
   const t0 = today0();
   // holiday table
-  const H = (C.holidays || []).map(x => ({d: pd(x[0]), en: x[1], nl: x[2], oc: x[3] === "office-closed"}));
+  const H = (C.holidays || []).map(x => ({d: pd(x[0]), en: x[1], nl: x[2], oc: x[3] === "office-closed", mem: x[3] === "memorial"}));
   document.getElementById("holTable").innerHTML =
     `<thead><tr><th>${B("Date","日期","날짜")}</th><th>${B("Dutch public holiday","荷兰公共节假日","네덜란드 공휴일")}</th><th>${B("Warehouse","仓库","창고")}</th><th>${B("Office","办公室","사무실")}</th></tr></thead><tbody>` +
     H.map(x => { const we = x.d.getDay() === 0 || x.d.getDay() === 6, past = x.d < t0;
       const nm = B(esc(x.en), esc(HZH[x.en] || x.en), esc(HKO[x.en] || x.en));
-      return `<tr class="${we ? "we" : ""}"><td class="${past ? "past" : ""}" style="white-space:nowrap">${esc(dshort(x.d))}</td><td class="${past ? "past" : ""}">${nm}<span class="nl">${esc(x.nl)}</span></td>` +
-        (we ? `<td colspan="2"><span class="st we">${ST.we}</span></td>` : `<td><span class="st wc">${ST.wc}</span></td><td>${x.oc ? `<span class="st oc">${ST.oc}</span>` : `<span class="st or">${ST.or}</span>`}</td>`) + `</tr>`; }).join("") + `</tbody>`;
+      return `<tr class="${we ? "we" : ""}"><td class="${past ? "past" : ""}" style="white-space:nowrap">${esc(dshort(x.d))}</td><td class="${past ? "past" : ""}">${nm}<span class="nl">${x.mem ? B("Company day, not a public holiday","公司纪念日，非公共节假日","회사 지정일, 공휴일 아님") : esc(x.nl)}</span></td>` +
+        (x.mem ? `<td colspan="2"><span class="st mem">${B("Company memorial day","公司纪念日","회사 추모일")}</span><span class="nl">${B("Warehouse and office open as usual. We take a minute of silence for Justin.","仓库和办公室照常营业。我们将为 Justin 默哀一分钟。","창고와 사무실은 정상 운영합니다. Justin을 위해 1분간 묵념합니다.")}</span></td>` : we ? `<td colspan="2"><span class="st we">${ST.we}</span></td>` : `<td><span class="st wc">${ST.wc}</span></td><td>${x.oc ? `<span class="st oc">${ST.oc}</span>` : `<span class="st or">${ST.or}</span>`}</td>`) + `</tr>`; }).join("") + `</tbody>`;
   // closure card (first closure that has not ended)
   const cl = (C.closures || []).map(c => ({...c, f: pd(c.from), t: pd(c.to), r: pd(c.reopen)})).filter(c => c.r > t0).sort((a,b) => a.f - b.f)[0];
   const card = document.getElementById("closureCard"), note = document.getElementById("closureNote");
