@@ -132,10 +132,11 @@ window.INTL = {"year":2027,"updated":"27/12/2026","nlEvents":14,"countries":[{"c
 .side a.on{background:var(--navyfill);color:#fff}.side a.on i{color:#cdd7f0}
 .side .fuelmini{margin:16px 12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--mute)}
 .side .fuelmini b{display:block;color:var(--red);font-size:22px;line-height:1.1;margin-bottom:8px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:sticky;top:0;z-index:15;height:auto;display:flex;gap:4px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;white-space:nowrap}.side small,.side .fuelmini{display:none}.side a{flex:none;font-size:14px;padding:6px 12px}.side a i{display:none}.top{position:static}html{scroll-padding-top:64px}}
+.navtog{display:none}@media(max-width:900px){.layout{grid-template-columns:1fr}.top{position:static}html{scroll-padding-top:70px}.side{position:sticky;top:0;z-index:30;height:auto;max-height:100vh;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;box-shadow:0 2px 8px rgba(20,40,90,.06)}.side small,.side .fuelmini,.side a{display:none}.navtog{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--navy);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}.navtog .ic{font-size:18px;line-height:1}.navtog .cur{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.navtog .lb{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.navtog .ch{transition:transform .2s}.side.open{overflow-y:auto;max-height:100vh;max-height:100dvh}.side.open .navtog .ch{transform:rotate(180deg)}.side.open a{display:flex;font-size:16px;min-height:48px;padding:10px 12px;border-bottom:1px solid var(--line);border-radius:0}.side.open a:last-of-type{border-bottom:0}.side.open a i{display:block}.side.open a.on{border-radius:8px}}
 </style>
 <div class="layout">
 <nav class="side" id="chapNav" aria-label="Chapters">
+  <button type="button" class="navtog" id="navTog" aria-expanded="false"><span class="ic" aria-hidden="true">☰</span><span class="lb"><span class="en">Chapter</span><span class="zh">章节</span><span class="ko">목차</span></span><span class="cur" id="navCur"></span><span class="ch" aria-hidden="true">▾</span></button>
   <small><span class="en">Chapters</span><span class="zh">章节</span><span class="ko">목차</span></small>
   <a href="#top"><i>·</i><span class="en">Overview &amp; Fuel Surcharge</span><span class="zh">概览与燃油附加费</span><span class="ko">개요 및 유류할증료</span></a>
   <a href="#instructions"><i>1</i><span class="en">Shipping Instructions</span><span class="zh">发货指示</span><span class="ko">선적 지침</span></a>
@@ -248,7 +249,7 @@ window.INTL = {"year":2027,"updated":"27/12/2026","nlEvents":14,"countries":[{"c
 .tabpanel{background:var(--bg);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:22px 24px}
 .tabpanel[hidden]{display:none}
 .kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.addr{white-space:pre-line;background:var(--panel);border-radius:8px;padding:12px 14px;margin:0;font:15px/1.6 inherit;position:relative}
+.addr{white-space:pre-line;background:var(--panel);border-radius:8px;padding:12px 14px;margin:0;font:15px/1.6 inherit;position:relative}@media(max-width:600px){.addr{padding-right:76px;font-size:14px;overflow-wrap:anywhere}}
 .copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--navy);font-size:13px;cursor:pointer}
 .tag{display:inline-block;background:var(--navyfill);color:#fff;border-radius:6px;padding:2px 10px;font-weight:600;font-size:14px}
 .callout{border-left:4px solid var(--navy);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
@@ -511,7 +512,7 @@ tr.hl td.n{color:var(--red)}
 .chapter ul{padding-left:1.2em}.chapter li{margin:.3em 0}
 .no{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;list-style:none;padding:0!important;margin-top:16px}
 .no li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 14px;margin:0!important;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;font-weight:600;line-height:1.35}
-.no svg{width:72px;height:72px;color:var(--navy)}
+.no svg{width:72px;height:72px;color:var(--navy)}@media(max-width:600px){.no{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.no li{padding:12px 8px;font-size:14px}.no svg{width:52px;height:52px}}
 .no small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 .src{font-size:14px;overflow-wrap:anywhere}
 details{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:10px 0;background:var(--bg)}
@@ -1308,7 +1309,20 @@ document.getElementById("printBtn").addEventListener("click", () => { document.q
 
 /* highlight current chapter in the left menu */
 const links = [...document.querySelectorAll("#chapNav a")];
-const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => { const on = a.getAttribute("href") === "#"+en.target.id; a.classList.toggle("on", on); if (on && innerWidth <= 900) a.scrollIntoView({inline:"center",block:"nearest"}); }); }), {rootMargin:"-30% 0px -65% 0px"});
+const nav = document.getElementById("chapNav"), tog = document.getElementById("navTog"), cur = document.getElementById("navCur");
+const mob = () => innerWidth <= 900;
+const setCur = a => { cur.innerHTML = a.querySelector("i").textContent.trim() !== "·" ? a.querySelector("i").textContent + " · " + a.innerHTML.replace(/<i>.*?<\/i>/, "") : a.innerHTML.replace(/<i>.*?<\/i>/, ""); };
+const openNav = o => { nav.classList.toggle("open", o); tog.setAttribute("aria-expanded", o); };
+tog.addEventListener("click", () => openNav(!nav.classList.contains("open")));
+links.forEach(a => a.addEventListener("click", e => {
+  const t = document.querySelector(a.getAttribute("href")); if (!t) return;
+  e.preventDefault(); openNav(false); links.forEach(x => x.classList.toggle("on", x === a)); setCur(a);
+  requestAnimationFrame(() => { t.scrollIntoView({behavior: "smooth", block: "start"}); history.replaceState(null, "", a.getAttribute("href")); });
+}));
+document.addEventListener("keydown", e => { if (e.key === "Escape") openNav(false); });
+document.addEventListener("click", e => { if (nav.classList.contains("open") && !nav.contains(e.target)) openNav(false); });
+setCur(links[0]);
+const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => { const on = a.getAttribute("href") === "#"+en.target.id; a.classList.toggle("on", on); if (on) setCur(a); }); }), {rootMargin:"-30% 0px -65% 0px"});
 links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); });
 }
 </script>
