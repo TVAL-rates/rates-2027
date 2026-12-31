@@ -39,6 +39,8 @@ window.CONFIG = {
   fuelSurcharge: 15,              // % fuel surcharge shown on top and used in all calculations
   airFuelSecurity: 0.95,          // EUR per kg CW: airfreight export Fuel & Security Surcharge (shown on top and in the Airfreight export table)
   lastUpdated: "29/12/2026",      // shown under the title
+  // New Year greeting pop-up with fireworks, shown once per visit after the PIN, between these dates (incl.). Remove or empty to switch off.
+  greeting: { from: "2026-12-31", to: "2027-01-15" },
   // Holiday closures: warehouse closed from "from" to "to" (incl.), fully operational again on "reopen". Dates as YYYY-MM-DD.
   closures: [
     { from: "2026-12-25", to: "2027-01-03", reopen: "2027-01-04", name: ["Christmas & New Year closure (Netherlands)", "圣诞及新年休息（荷兰）", "성탄절 및 신정 휴무 (네덜란드)"] }
@@ -75,12 +77,35 @@ window.INTL = {"year":2027,"updated":"27/12/2026","nlEvents":14,"countries":[{"c
 <style>
 #gate{position:fixed;inset:0;z-index:50;background:var(--navyfill);display:grid;place-items:center;padding:20px;overflow-y:auto}
 #gate[hidden]{display:none}
+#ny{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,#1b2c63 0%,#0b1433 70%);animation:nyIn .5s ease}
+#ny[hidden]{display:none}#ny canvas{position:absolute;inset:0;width:100%;height:100%}
+#ny .card{position:relative;max-width:560px;width:100%;text-align:center;color:#fff;padding:38px 30px 30px;border-radius:18px;background:rgba(11,20,51,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(3px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#ny .yr{font-size:clamp(64px,14vw,108px);font-weight:700;line-height:1;letter-spacing:.02em;background:linear-gradient(180deg,#fff6d6,#f3c24f);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ny h2{color:#fff;font-size:clamp(26px,5vw,36px);margin:6px 0 18px}#ny h2::after{display:none}
+#ny blockquote{margin:0 auto 22px;max-width:440px;font-size:17px;line-height:1.6;color:#e6ebf7;font-style:italic}
+#ny .sig{font-size:14px;color:#c9d3ec;margin-bottom:24px}
+#ny button{min-height:46px;padding:0 28px;border:0;border-radius:999px;background:#f3c24f;color:#0b1433;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+#ny .x{position:absolute;top:10px;right:12px;min-height:0;width:38px;height:38px;padding:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1}
+@keyframes nyIn{from{opacity:0}to{opacity:1}}
+@media print{#ny{display:none!important}}
+
 #gate form{background:#fff;color:#141a2a;border-radius:14px;padding:32px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 #gate h2{color:#20346a;font-size:22px}#gate p{margin:.2em 0 1em;color:#5a6478;font-size:15px}
 #gate input{width:100%;padding:12px 14px;border:1px solid #c8cfdc;border-radius:8px;letter-spacing:.3em;font-size:20px;text-align:center}
 #gate button{margin-top:12px;width:100%;min-height:46px;border:0;border-radius:8px;background:#20346a;color:#fff;font-weight:600;cursor:pointer}
 #gate .err{color:#d0021b;font-size:14px;min-height:1.4em;margin:.5em 0 0}
 </style>
+<div id="ny" hidden role="dialog" aria-modal="true" aria-labelledby="nyT">
+  <canvas id="nyC" aria-hidden="true"></canvas>
+  <div class="card">
+    <button type="button" class="x" id="nyX" aria-label="Close">×</button>
+    <div class="yr">2027</div>
+    <h2 id="nyT"><span class="en">Happy New Year!</span><span class="zh">新年快乐！</span><span class="ko">새해 복 많이 받으세요!</span></h2>
+    <blockquote><span class="en">Thank you for your trust and the great cooperation this past year. We wish you and your team a healthy, happy and successful 2027 – and many great shows together.</span><span class="zh">感谢您在过去一年中的信任与愉快合作。祝您和您的团队在 2027 年身体健康、幸福快乐、事业成功，期待与您携手完成更多精彩展会。</span><span class="ko">지난 한 해 보내주신 신뢰와 훌륭한 협력에 감사드립니다. 귀하와 귀사 팀 모두 2027년에도 건강하고 행복하며 성공하시기를 기원하며, 앞으로도 함께 멋진 전시회를 만들어 가기를 바랍니다.</span></blockquote>
+    <div class="sig"><span class="en">Best wishes from all of us at Todays Value Added Logistics</span><span class="zh">Todays Value Added Logistics 全体同仁敬祝</span><span class="ko">Todays Value Added Logistics 임직원 일동</span></div>
+    <button type="button" id="nyGo"><span class="en">Continue to the rates</span><span class="zh">继续查看费率</span><span class="ko">요율 보기</span></button>
+  </div>
+</div>
 <div id="gate" hidden>
   <form id="gateForm" autocomplete="off">
     <h2>Rates &amp; Instructions 2027<br><span style="font-size:17px">2027 费率与发货指示 · 2027 요율 및 선적 지침</span></h2>
@@ -900,8 +925,43 @@ document.getElementById("gateForm").addEventListener("submit", e => {
   e.preventDefault();
   if (document.getElementById("pinIn").value.trim() === String(C.pin)) {
     gate.hidden = true; try { sessionStorage.setItem("tl-pin","1"); } catch(e) {}
+    showGreeting(forceNY);
   } else document.getElementById("pinErr").textContent = "Incorrect PIN · 密码错误 · PIN이 올바르지 않습니다";
 });
+
+/* ---------- New Year greeting with fireworks ---------- */
+function showGreeting(force) {
+  const g = C.greeting; if (!force && !(g && g.from && g.to)) return;
+  const d = new Date(), t = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  let seen = false; try { seen = sessionStorage.getItem("tl-ny") === "1"; } catch(e) {}
+  if (!force && (seen || t < g.from || t > g.to)) return;
+  const ny = document.getElementById("ny"), cv = document.getElementById("nyC"), cx = cv.getContext("2d");
+  ny.hidden = false; document.getElementById("nyGo").focus();
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, raf, parts = [], rockets = [], last = 0;
+  const fit = () => { const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W*r; cv.height = H*r; cx.setTransform(r,0,0,r,0,0); };
+  fit(); addEventListener("resize", fit);
+  const cols = ["#f3c24f","#ff5d73","#5ec8ff","#9dff8a","#ffffff","#c58bff","#ff9f43"];
+  const burst = (x, y) => { const c = cols[Math.random()*cols.length|0], c2 = cols[Math.random()*cols.length|0], n = 70 + (Math.random()*50|0), sp = 2.2 + Math.random()*2.2;
+    for (let i = 0; i < n; i++) { const a = Math.PI*2*i/n, v = sp*(0.6+Math.random()*0.5); parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, c: i%3 ? c : c2}); } };
+  const launch = () => rockets.push({x: W*(0.15+Math.random()*0.7), y: H, vx:(Math.random()-.5)*1.2, vy: -(H*0.012 + 5 + Math.random()*3), ty: H*(0.15+Math.random()*0.35)});
+  if (still) { for (let i = 0; i < 5; i++) burst(W*(0.15+i*0.18), H*(0.2+Math.random()*0.25)); parts.forEach(p => { p.x += p.vx*14; p.y += p.vy*14; }); }
+  const tick = ts => {
+    cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "rgba(0,0,0,.22)"; cx.fillRect(0,0,W,H); cx.globalCompositeOperation = "lighter";
+    if (!still && ts - last > 650) { launch(); if (Math.random() < .35) launch(); last = ts; }
+    rockets = rockets.filter(r => { r.x += r.vx; r.y += r.vy; r.vy += 0.12; cx.fillStyle = "#fff3c4"; cx.fillRect(r.x-1.5, r.y-1.5, 3, 3);
+      if (r.y <= r.ty || r.vy >= 0) { burst(r.x, r.y); return false; } return true; });
+    parts = parts.filter(p => { p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.vy = p.vy*0.985 + 0.045; p.life -= still ? 0 : 0.012;
+      cx.globalAlpha = Math.max(p.life, 0); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 2.1, 0, 7); cx.fill(); return p.life > 0; });
+    cx.globalAlpha = 1; if (!still) raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  const close = () => { ny.hidden = true; cancelAnimationFrame(raf); removeEventListener("resize", fit); try { sessionStorage.setItem("tl-ny","1"); } catch(e) {} };
+  document.getElementById("nyGo").onclick = close; document.getElementById("nyX").onclick = close;
+  ny.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+}
+const forceNY = new URLSearchParams(location.search).has("greeting");
+if (!C.pin || ok) showGreeting(forceNY);
 
 /* ---------- Chinese terms for table cells (English stays shown small underneath) ---------- */
 const ZH = {
